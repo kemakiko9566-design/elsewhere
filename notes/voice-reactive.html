@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>从麦克风波形到 Shader 球体 · Elsewhere</title>
+    <link rel="stylesheet" href="../assets/site.css">
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="wordmark" href="../">Elsewhere</a>
+      <nav aria-label="站内导航">
+        <a href="../#examples">交互案例</a>
+        <a href="../#notes">学习笔记</a>
+      </nav>
+    </header>
+    <main class="article wrap">
+      <h1>从麦克风波形到 Shader 球体</h1>
+      <p class="lead">把声音拆成响度和音高，再把它们变成两个球的半径。</p>
+      <div class="links">
+        <a class="primary" href="../examples/voice-reactive/">运行案例</a>
+        <a href="../examples/voice-reactive/sketch.js">查看 JS 源码</a>
+      </div>
+
+      <h2>从波形读出响度</h2>
+      <p>点击麦克风并授权后，Web Audio 的 <code>AnalyserNode</code> 会提供一段波形。案例从最近约 20 毫秒的样本计算平均平方能量，再换算为分贝并映射到 <code>0–1</code>。响度使用短窗口，所以一个音节结束后，球可以很快缩回去。</p>
+
+      <h2>从重复周期估计音高</h2>
+      <p>估计音高时，需要更长的一段波形。代码尝试把波形向后错开几个样本，寻找两段波形最接近的错开量。这个量近似一个振动周期。采样率为 48,000 Hz 时，如果周期约为 240 个样本，估计音高就是 200 Hz。音高只微调膨胀的幅度，球心保持固定。</p>
+
+      <h2>把半径交给 Shader</h2>
+      <p>JavaScript 用不同的时间常数平滑放大和回缩，再把新的半径传给着色器。<code>uniform</code> 是同一次绘制中各像素共同读取的参数。更新半径时，GPU 会根据新值重新画球。</p>
+      <pre><code>sdf.shader.setUniform('radius1', leftRadius);
+sdf.shader.setUniform('radius2', rightRadius);
+sdf.draw();</code></pre>
+      <p>Shader Park 用有符号距离场描述两个球，并平滑合并接近的表面。网页对整个画布施加柔焦，前景输入框再用半透明背景和 <code>backdrop-filter</code> 做玻璃效果。</p>
+    </main>
+  </body>
+</html>

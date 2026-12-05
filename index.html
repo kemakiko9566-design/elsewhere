@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Elsewhere 收录网页开发案例、学习笔记与源码。">
+    <title>Elsewhere · 网页开发笔记</title>
+    <link rel="stylesheet" href="./assets/site.css">
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="wordmark" href="./">Elsewhere</a>
+      <nav aria-label="站内导航">
+        <a href="#examples">交互案例</a>
+        <a href="#notes">学习笔记</a>
+        <a href="https://github.com/kemakiko9566-design/elsewhere">GitHub</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section class="intro" aria-labelledby="site-title">
+        <h1 id="site-title">网页开发笔记</h1>
+        <p>从正在学习的语言和工具出发，做可运行的网页实验，记录原理，附上源码。</p>
+      </section>
+
+      <section class="section" id="examples" aria-labelledby="examples-heading">
+        <h2 id="examples-heading">交互案例</h2>
+        <article class="showcase">
+          <a class="demo-art" href="./examples/voice-reactive/" aria-label="运行语音响应背景">
+            <span class="orb orb-left" aria-hidden="true"></span>
+            <span class="orb orb-right" aria-hidden="true"></span>
+            <span class="demo-glass" aria-hidden="true"></span>
+          </a>
+          <div class="demo-copy">
+            <p class="stack">JavaScript · Web Audio · Shader Park</p>
+            <h3>语音响应背景</h3>
+            <p>对着麦克风说话，让毛玻璃后面的两个紫色球体随声音在原地缩放。</p>
+            <div class="links">
+              <a class="primary" href="./examples/voice-reactive/">运行案例</a>
+              <a href="./examples/voice-reactive/sketch.js">查看 JS 源码</a>
+              <a href="./notes/voice-reactive.html">阅读原理</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section notes" id="notes" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">学习笔记</h2>
+        <article class="note-row">
+          <h3><a href="./notes/voice-reactive.html">从麦克风波形到 Shader 球体</a></h3>
+          <p>拆解音量采样、半径缓动和 Shader uniform 是怎么接在一起的。</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
