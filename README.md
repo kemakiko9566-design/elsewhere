@@ -1,4 +1,3 @@
-```markdown
 # Elsewhere
 
 这里是 **Elsewhere**，我用来学习网页开发、做交互小实验的个人自留地。
