@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ambient · 液态边缘动效试运行</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif; background: #141518; color: #eeeef2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 48px 24px; }
+    main { max-width: 1060px; margin: auto; }
+    .eyebrow { color: #b9a4e5; font-size: 11px; letter-spacing: 3px; }
+    h1 { margin: 12px 0; font-size: clamp(26px, 4vw, 38px); font-weight: 550; letter-spacing: -1px; }
+    p { color: #92949f; line-height: 1.8; font-size: 13px; }
+    .workspace { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; }
+    .screen { position: relative; overflow: hidden; border: 1px solid #41434d; border-radius: 16px; background: #30323a; }
+    .screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 25% 90%, #66557755, transparent 65%), radial-gradient(ellipse at 95% 100%, #405a6555, transparent 60%); pointer-events: none; }
+    .desktop-caption { position: absolute; bottom: 22px; left: 24px; pointer-events: none; }
+    .desktop-caption b { font-size: 11px; letter-spacing: 2px; color: #b1b2bd; font-weight: 400; }
+    .desktop-caption p { margin: 7px 0 0; font-size: 11px; color: #888b98; }
+    svg { display: block; width: 100%; touch-action: none; position: relative; }
+    #bodyHit { cursor: grab; }
+    #bodyHit:active { cursor: grabbing; }
+    #bodyHit:focus-visible { stroke: #b9a1e2; stroke-width: 1; outline: none; }
+    [data-control] { cursor: pointer; outline: none; }
+    [data-control]:focus-visible rect { stroke: #b9a1e2; stroke-width: 1; }
+    .panel { padding: 22px; border: 1px solid #303139; border-radius: 16px; background: #1b1c21; }
+    .panel h2 { font-size: 13px; margin: 0 0 20px; font-weight: 500; }
+    button { font: inherit; font-size: 12px; color: #b9bac4; border: 1px solid #363740; border-radius: 9px; padding: 12px 15px; background: #24252b; cursor: pointer; transition: background .2s, border-color .2s; }
+    button:hover { background: #30313a; border-color: #696274; }
+    button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #c8b4ef; outline-offset: 3px; }
+    button.active { background: #bba6e5; border-color: #bba6e5; color: #211c2a; }
+    .instructions { display: grid; gap: 14px; }
+    .instructions div { font-size: 12px; color: #b9bac4; line-height: 1.7; }
+    .instructions small { display: block; color: #777a87; font-size: 11px; }
+    .actions { display: flex; gap: 8px; margin-top: 20px; }
+    .actions button { flex: 1; padding: 11px 4px; }
+    label { display: block; margin-top: 25px; font-size: 11px; color: #989aa7; }
+    label output { float: right; color: #c8b7e7; }
+    input { width: 100%; margin: 12px 0 0; accent-color: #bba6e5; cursor: pointer; }
+    .status { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #9d9fab; margin-top: 20px; }
+    .dot { width: 5px; height: 5px; background: #bba6e5; border-radius: 50%; }
+    .notes { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 11px; color: #777a87; }
+    .references { margin-top: 30px; border-top: 1px solid #2b2c33; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 20px; }
+    a { color: #a7a0b8; text-decoration: none; font-size: 11px; }
+    a:hover { color: #d4c1ef; }
+    @media (max-width: 760px) { body { padding: 26px 16px; } .workspace { grid-template-columns: 1fr; } .panel { padding: 18px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">AMBIENT / MOTION LAB 01</div>
+  <h1>像液滴一样，回到屏幕边缘。</h1>
+  <p>拖动播放器靠近顶部，轻轻贴合；继续向上，收拢并融入边缘。向下拉开连接，随时自然返回。</p>
+  <div class="workspace">
+    <div>
+      <div class="screen">
+        <svg id="scene" viewBox="0 0 720 460" role="group" aria-label="Ambient 液态吸附与隐藏动效演示">
+          <defs>
+            <filter id="goo" filterUnits="userSpaceOnUse" x="0" y="-220" width="720" height="700" color-interpolation-filters="sRGB">
+              <feGaussianBlur id="gooBlur" in="SourceGraphic" stdDeviation="1.8" result="blur"/>
+              <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/>
+            </filter>
+            <clipPath id="bodyClip"><path id="clipShape"/></clipPath>
+          </defs>
+          <path d="M0 .7 H720" stroke="#92929c" stroke-width="1.4"/>
+          <g filter="url(#goo)" fill="#0e0e11">
+            <path id="edge"/>
+            <path id="neck"/>
+            <path id="body"/>
+          </g>
+          <path id="bodyHit" fill="transparent" tabindex="0" role="button" aria-label="Ambient 播放器，点击展开，拖动移动" aria-expanded="false"/>
+          <g id="content" clip-path="url(#bodyClip)" pointer-events="none">
+            <g id="compactContent">
+              <g id="wave" fill="#b9a1e2"></g>
+              <text id="title" fill="#e7e5ef" font-size="12">Ambient</text>
+              <text id="expandedTitle" fill="#e7e5ef" font-size="12" opacity="0">Ambient · Playing</text>
+              <circle id="indicator" r="3" fill="#b9a1e2"/>
+            </g>
+            <g id="expandedContent" fill="#e7e5ef">
+              <text id="track" font-size="18" font-weight="500">Late night, slow waves</text>
+              <text id="subtitle" font-size="11" fill="#898591">Ambient Radio · 动效演示</text>
+              <path id="progress" stroke="#38343f" stroke-width="3" stroke-linecap="round"/>
+              <path id="elapsed" stroke="#b9a1e2" stroke-width="3" stroke-linecap="round"/>
+              <text id="transport" font-size="16" text-anchor="middle" fill="#c3bacf">‹‹　　Ⅱ　　››</text>
+              <g id="previousControl" data-control="previous" role="button" aria-label="上一首（演示）" tabindex="-1" pointer-events="all"><rect width="42" height="30" rx="6" fill="transparent"/></g>
+              <g id="playControl" data-control="play" role="button" aria-label="暂停（演示）" tabindex="-1" pointer-events="all"><rect width="42" height="30" rx="6" fill="transparent"/></g>
+              <g id="nextControl" data-control="next" role="button" aria-label="下一首（演示）" tabindex="-1" pointer-events="all"><rect width="42" height="30" rx="6" fill="transparent"/></g>
+            </g>
+          </g>
+          <rect id="handle" width="30" height="2" rx="1" fill="#aaa3b6" pointer-events="none"/>
+          <path id="ripple" fill="none" stroke="#b9a1e2" stroke-width="1" pointer-events="none"/>
+          <rect id="restoreHit" x="284" y="0" width="152" height="10" fill="transparent" role="button" aria-label="恢复 Ambient 播放器，也可向下拖出" tabindex="-1" style="cursor:grab"/>
+        </svg>
+        <div class="desktop-caption"><b>VIRTUAL DESKTOP</b><p>拖动悬浮胶囊靠近顶部，观察连接与分离</p></div>
+      </div>
+      <div class="notes"><span>点击播放器展开 / 收起 · 点击或下拉边缘把手恢复 · Esc 隐藏 / 恢复</span><span>SVG 轮廓 / Gooey / Spring</span></div>
+    </div>
+    <aside class="panel">
+      <h2>拖动体验</h2>
+      <div class="instructions">
+        <div>自由悬浮 → 顶部磁吸<small>靠近顶部轻轻贴合，向下拉动自然分离。</small></div>
+        <div>顶部磁吸 → 边缘隐藏<small>继续向上拖，先收拢为胶囊，再收入边缘。</small></div>
+        <div>停靠时也能展开<small>点击主体即可展开，播放按钮保持独立操作。</small></div>
+      </div>
+      <div class="actions"><button id="play">演示隐藏</button><button id="reverse">自然恢复</button></div>
+      <label for="speed">动画速度 <output id="speedValue">1.0×</output></label>
+      <input id="speed" type="range" min="0.4" max="2" step="0.1" value="1">
+      <label for="viscosity">液态黏连 <output id="viscosityValue">60%</output></label>
+      <input id="viscosity" type="range" min="0" max="100" value="60">
+      <div class="status" role="status"><span class="dot"></span><span id="status">自由悬浮</span></div>
+      <p style="font-size:11px;margin-bottom:0">波形为视觉示意。此案例在浏览器内模拟屏幕边缘，用于试验轮廓与节奏。</p>
+    </aside>
+  </div>
+  <div class="references">
+    <a href="https://html-in-canvas.page/dynamic-island/" target="_blank" rel="noopener noreferrer">Dynamic Island Metaball ↗</a>
+    <a href="https://www.raphaelsalaja.com/work/genie" target="_blank" rel="noopener noreferrer">macOS Genie Effect ↗</a>
+    <a href="https://askmind.co.uk/animations/demos/morph.html" target="_blank" rel="noopener noreferrer">Gooey Metaballs ↗</a>
+    <a href="https://www.cingopablo.com/experiments/dynamic-island" target="_blank" rel="noopener noreferrer">Spring Morph ↗</a>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // Distances are CSS pixels, converted to SVG units at the current preview size.
+  const params = Object.freeze({ magnet:10, connection:8, hideTravel:7, detach:18, peek:2, response:320 });
+  const capsule = Object.freeze({ w:152, h:36 });
+  const panel = Object.freeze({ w:320, h:182 });
+  const current = { x:360, top:0, expand:0, conceal:0 };
+  const velocity = { x:0, top:0, expand:0, conceal:0 };
+  const target = { ...current };
+  // Docking and expansion are independent intentions. Concealment never erases expansion.
+  let docked=true, hidden=false, expanded=false, dragging=null, demo=null;
+  let previousTime=0, raf=0, scale=1, playing=true, waveTime=0, trackIndex=0;
+  let geometry=null, lastStatus='';
+  const tracks=['Late night, slow waves', 'Quiet sky, warm lights', 'Soft rain, distant stars'];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mix = (a, b, t) => a + (b-a)*t;
+  const smooth = (a,b,v) => { const t=clamp((v-a)/(b-a),0,1); return t*t*(3-2*t); };
+  const px = value => value/scale;
+  const set = (id,key,value) => $(id).setAttribute(key,value);
+  const waveBars = [8,16,23,13,20,7].map(base => {
+    const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.setAttribute('width','3'); rect.setAttribute('rx','1.5'); $('wave').appendChild(rect);
+    return { rect,base };
+  });
+  function measure() {
+    const width=$('scene').getBoundingClientRect().width;
+    scale=width>0 ? width/720 : 1;
+    if (docked && !dragging) target.top=0;
+    set('gooBlur','stdDeviation',px(1.8));
+    render(0);
+  }
+  function roundedRect(x, y, w, h, r) {
+    r = Math.min(r, w/2, h/2);
+    return `M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
+  }
+  function getGeometry() {
+    const c=clamp(current.conceal,0,1);
+    // Only travel INSIDE the edge drives this sequence: compact, water drop, merge, ripple.
+    // Resting magnetic docking has no neck, droplet or ripple.
+    const expansion=clamp(current.expand,0,1)*(1-smooth(.02,.38,c));
+    const drop=smooth(.4,.78,c), slide=smooth(.66,.94,c);
+    const w=mix(mix(capsule.w,panel.w,expansion),36,drop);
+    const h=mix(mix(capsule.h,panel.h,expansion),32,drop);
+    const top=mix(current.top,-h-px(2),slide);
+    const ripple=smooth(.84,1,c);
+    return { x:current.x, top, w, h, expansion, slide, drop, ripple,
+      detail:smooth(.25,.88,expansion)*(1-smooth(0,.24,c)),
+      visible:1-smooth(.2,.4,c), silhouette:1-smooth(.9,.98,c),
+      handle:smooth(.93,1,c) };
+  }
+  function render() {
+    geometry=getGeometry();
+    const { x,top,w,h,expansion,detail,visible,drop,ripple,silhouette,handle }=geometry;
+    const left=x-w/2, y=top+h/2;
+    const shape=roundedRect(left,top,w,h,mix(h/2,24,expansion));
+    for (const id of ['body','clipShape','bodyHit']) set(id,'d',shape);
+    set('body','opacity',silhouette);
+    $('bodyHit').style.pointerEvents=hidden && silhouette<.1 ? 'none' : 'all';
+    const viscosity=Number($('viscosity').value)/100;
+    const breakDistance=px(mix(16,20,viscosity));
+    const movement=dragging || Math.abs(velocity.top)>.1;
+    const link=movement && current.conceal<.4 && top>px(.5) ? 1-smooth(px(params.magnet),breakDistance,top) : 0;
+    // A short analytic neck plus the gooey smooth union affects the silhouette only.
+    // Its waist approaches zero before breaking; no persisted link can produce a long thread.
+    const spread=px(mix(24,38,viscosity))*link;
+    const waist=spread*(.04+.45*link);
+    const bottom=top+px(3), middle=top*.5;
+    const neck = top>0 && link>.001 ?
+      `M${x-spread} -2H${x+spread}C${x+spread} ${middle*.4} ${x+waist} ${middle*.6} ${x+waist} ${middle}C${x+waist} ${middle+px(2)} ${x+spread} ${bottom-px(2)} ${x+spread} ${bottom}H${x-spread}C${x-spread} ${bottom-px(2)} ${x-waist} ${middle+px(2)} ${x-waist} ${middle}C${x-waist} ${middle*.6} ${x-spread} ${middle*.4} ${x-spread} -2Z` : '';
+    set('neck','d',neck);
+    set('neck','opacity',link);
+    const ripplePulse=Math.sin(Math.PI*ripple);
+    const rippleRadius=px(mix(14,65,ripple)), rippleDepth=px(4)*ripplePulse;
+    const pool=`M${x-rippleRadius} 0Q${x-rippleRadius*.5} ${rippleDepth} ${x} ${rippleDepth*.5}Q${x+rippleRadius*.5} ${rippleDepth} ${x+rippleRadius} 0Z`;
+    set('edge','d',ripple>0 ? pool : link>.001 ? roundedRect(x-spread-px(3),-px(9),spread*2+px(6),px(11),px(2)) : '');
+    set('edge','opacity',ripple>0 ? ripplePulse*.7 : link);
+    set('ripple','d',`M${x-rippleRadius} ${px(1)}Q${x-rippleRadius*.5} ${rippleDepth+px(1)} ${x} ${rippleDepth*.5+px(1)}Q${x+rippleRadius*.5} ${rippleDepth+px(1)} ${x+rippleRadius} ${px(1)}`);
+    set('ripple','opacity',ripplePulse*.45);
+    set('content','opacity',visible);
+    const baseline=mix(y,top+30,expansion);
+    const waveX = left+mix(15,22,expansion);
+    waveBars.forEach(({rect,base},i) => {
+      const amplitude=reduced.matches || !playing ? base*.65 : base*(.65+.35*Math.sin(waveTime*.004+i*1.4));
+      rect.setAttribute('x',waveX+i*5); rect.setAttribute('y',baseline-amplitude/2); rect.setAttribute('height',amplitude);
+    });
+    const titleX=waveX+mix(38,44,expansion);
+    const titleMix=smooth(.08,.5,expansion);
+    for (const id of ['title','expandedTitle']) { set(id,'x',titleX); set(id,'y',baseline+4); }
+    set('title','opacity',1-titleMix); set('expandedTitle','opacity',titleMix);
+    set('indicator','cx',left+w-mix(16,22,expansion)); set('indicator','cy',baseline);
+    set('expandedContent','opacity',detail);
+    // Fixed font sizes and translations: text and controls never inherit outline deformation.
+    set('expandedContent','transform',`translate(0 ${-14*(1-detail)})`);
+    for (const [id,dy] of [['track',70],['subtitle',91]]) {
+      set(id,'x',left+22); set(id,'y',top+dy);
+    }
+    set('progress','d',`M${left+22} ${top+115}H${left+w-22}`);
+    set('elapsed','d',`M${left+22} ${top+115}H${left+w*.46}`);
+    set('transport','x',x); set('transport','y',top+150);
+    [['previousControl',-50],['playControl',0],['nextControl',50]].forEach(([id,dx]) => {
+      set(id,'transform',`translate(${x+dx-21} ${top+129})`);
+      const interactive=detail>.9 && visible>.9 && !hidden;
+      $(id).style.pointerEvents=interactive ? 'all' : 'none';
+      set(id,'tabindex',interactive ? '0' : '-1');
+    });
+    set('handle','y',px(2)); set('handle','height',px(params.peek)); set('handle','opacity',handle);
+    set('handle','width',px(mix(6,30,handle))); set('handle','x',x-px(mix(6,30,handle))/2);
+    set('restoreHit','x',x-capsule.w/2); set('restoreHit','height',px(10));
+    const edgeInteractive=hidden || current.conceal>.65;
+    $('restoreHit').style.pointerEvents=edgeInteractive ? 'all' : 'none';
+    set('restoreHit','tabindex',edgeInteractive ? '0' : '-1');
+    set('bodyHit','tabindex',edgeInteractive ? '-1' : '0');
+    set('bodyHit','aria-expanded',String(expanded));
+    const status=(hidden ? '边缘隐藏' : docked ? '顶部磁吸' : '自由悬浮') + (expanded ? ' · 已展开' : ' · 胶囊');
+    if (status!==lastStatus) { $('status').textContent=status; lastStatus=status; }
+    $('play').textContent=demo ? '停止演示' : '演示隐藏';
+  }
+  // Exact critically damped spring integration, independent of frame rate.
+  // Changing an intention keeps position and velocity; it never restarts a timeline.
+  function spring(key,dt,omega) {
+    const offset=current[key]-target[key], decay=Math.exp(-omega*dt);
+    const b=velocity[key]+omega*offset;
+    current[key]=target[key]+(offset+b*dt)*decay;
+    velocity[key]=(velocity[key]-omega*b*dt)*decay;
+    if (Math.abs(current[key]-target[key])<.00001 && Math.abs(velocity[key])<.0001) {
+      current[key]=target[key]; velocity[key]=0;
+    }
+  }
+  function tick(time) {
+    const dt = Math.min((time-previousTime)/1000 || 1/60,.032);
+    previousTime = time;
+    const omega=6.64/(params.response/1000)*Number($('speed').value);
+    for (const key of Object.keys(current)) {
+      if (dragging && (key==='x' || key==='top')) continue;
+      if (reduced.matches) { current[key]=target[key]; velocity[key]=0; }
+      else spring(key,dt,omega);
+    }
+    if (playing && !reduced.matches) waveTime+=dt*1000;
+    if (demo) {
+      if (demo.phase==='approach' && Math.abs(current.top-target.top)<px(.3)) {
+        requestHide(false); demo.phase='hide';
+      } else if (demo.phase==='restore' && current.conceal<.002) {
+        docked=true; target.top=0; demo.phase='approach';
+      } else if (demo.phase==='hide' && current.conceal>.998) demo=null;
+    }
+    render();
+    raf = requestAnimationFrame(tick);
+  }
+  function requestHide(cancel=true) {
+    if (cancel) demo=null;
+    hidden=true; docked=true;
+    target.conceal=1; target.top=0; target.x=360;
+  }
+  function restore(cancel=true) {
+    if (cancel) demo=null;
+    hidden=false; target.conceal=0;
+    if (docked) target.top=0;
+  }
+  function toggleExpanded() {
+    demo=null; expanded=!expanded; target.expand=expanded ? 1 : 0;
+    if (!expanded) { target.x=360; docked=true; target.top=0; }
+    target.x=clamp(target.x,(expanded ? panel.w : capsule.w)/2+12,720-(expanded ? panel.w : capsule.w)/2-12);
+    if (!docked) target.top=Math.min(target.top,460-(expanded ? panel.h : capsule.h)-24);
+  }
+  $('play').addEventListener('click',() => {
+    if (demo) { demo=null; render(); return; }
+    if (hidden || current.conceal>.01) { restore(false); demo={phase:'restore'}; }
+    else { docked=true; target.top=0; demo={phase:'approach'}; }
+  });
+  $('reverse').addEventListener('click',() => restore());
+  $('speed').addEventListener('input',() => { $('speedValue').textContent = Number($('speed').value).toFixed(1)+'×'; });
+  $('viscosity').addEventListener('input',() => { $('viscosityValue').textContent = $('viscosity').value+'%'; });
+  function point(event) {
+    const p = $('scene').createSVGPoint(); p.x=event.clientX; p.y=event.clientY;
+    return p.matrixTransform($('scene').getScreenCTM().inverse());
+  }
+  function applyDrag(rawTop,x) {
+    const gap=0, detach=px(params.detach);
+    if (rawTop<=px(params.magnet)) docked=true;
+    else if (rawTop>detach) docked=false;
+    hidden=docked && rawTop<=gap-px(params.hideTravel);
+    // While held, the upward travel continuously controls the hide progress.
+    // Release resolves to either the capsule or the edge, retaining spring velocity.
+    target.conceal=docked ? smooth(0,px(params.hideTravel),gap-rawTop) : 0;
+    // Direct manipulation follows the pointer; attraction is limited to a few pixels.
+    const attraction=docked ? 1-smooth(gap,detach,rawTop) : 0;
+    const top=docked ? mix(Math.max(gap,rawTop),gap,attraction*.4) : rawTop;
+    const maxWidth=expanded || current.expand>.01 ? panel.w : capsule.w;
+    current.x=target.x=clamp(x,maxWidth/2+12,720-maxWidth/2-12);
+    current.top=target.top=clamp(top,gap,460-(expanded ? panel.h : capsule.h)-24);
+    velocity.x=velocity.top=0;
+  }
+  $('scene').addEventListener('pointerdown',event => {
+    if (event.button!==0 || dragging || event.target.closest('[data-control]')) return;
+    const handle=event.target.closest('#restoreHit');
+    if (!handle && !event.target.closest('#bodyHit')) return;
+    const p=point(event);
+    dragging={ id:event.pointerId, startX:p.x, startY:p.y, originX:current.x,
+      originTop:current.top, rawTop:current.top, moved:false, fromHidden:Boolean(handle) };
+    demo=null;
+    if (handle) restore();
+    $('scene').setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  $('scene').addEventListener('pointermove',event => {
+    if (!dragging || dragging.id !== event.pointerId) return;
+    const p=point(event);
+    const dx=p.x-dragging.startX, dy=p.y-dragging.startY;
+    if (Math.hypot(dx,dy)>px(1.5)) dragging.moved=true;
+    if (!dragging.moved) return;
+    dragging.rawTop=dragging.originTop+dy;
+    applyDrag(dragging.rawTop,dragging.originX+dx);
+    render();
+  });
+  function release(event) {
+    if (!dragging || event.pointerId !== dragging.id) return;
+    const ended=dragging; dragging=null;
+    if ($('scene').hasPointerCapture(event.pointerId)) $('scene').releasePointerCapture(event.pointerId);
+    if (event.type==='pointerup' && !ended.moved && !ended.fromHidden) toggleExpanded();
+    target.conceal=hidden ? 1 : 0;
+    if (hidden || (docked && !expanded)) target.x=360;
+    if (docked) target.top=0;
+    render();
+  }
+  $('scene').addEventListener('pointerup',release);
+  $('scene').addEventListener('pointercancel',release);
+  $('scene').addEventListener('lostpointercapture',release);
+  function control(action) {
+    if (action==='play') {
+      playing=!playing;
+      $('transport').textContent=playing ? '‹‹　　Ⅱ　　››' : '‹‹　　▶　　››';
+      $('expandedTitle').textContent=playing ? 'Ambient · Playing' : 'Ambient · Paused';
+      set('playControl','aria-label',playing ? '暂停（演示）' : '播放（演示）');
+    } else {
+      trackIndex=(trackIndex+(action==='next' ? 1 : tracks.length-1))%tracks.length;
+      $('track').textContent=tracks[trackIndex];
+    }
+  }
+  document.querySelectorAll('[data-control]').forEach(button => {
+    button.addEventListener('click',event => { event.stopPropagation(); control(button.dataset.control); });
+    button.addEventListener('keydown',event => {
+      if (event.key==='Enter' || event.key===' ') { event.preventDefault(); event.stopPropagation(); control(button.dataset.control); }
+    });
+  });
+  $('bodyHit').addEventListener('keydown',event => {
+    if (event.key==='Enter' || event.key===' ') { event.preventDefault(); toggleExpanded(); }
+  });
+  $('restoreHit').addEventListener('keydown',event => {
+    if (event.key==='Enter' || event.key===' ') { event.preventDefault(); restore(); }
+  });
+  document.addEventListener('keydown',event => {
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLAnchorElement) return;
+    if (event.key==='Escape') { event.preventDefault(); hidden ? restore() : requestHide(); }
+  });
+  document.addEventListener('visibilitychange',() => {
+    cancelAnimationFrame(raf);
+    if (!document.hidden) { previousTime=0; raf=requestAnimationFrame(tick); }
+  });
+  window.addEventListener('resize',measure);
+  // Read-only diagnostics for this standalone lab's regression checks.
+  Object.defineProperty(window,'ambientMotion',{value:Object.freeze({ params,
+    snapshot:() => ({ ...getGeometry(), docked,hidden,expanded,dragging:Boolean(dragging),
+      rawTop:current.top, conceal:current.conceal, expansionIntent:target.expand,
+      concealVelocity:velocity.conceal, scale, playing }) })});
+  measure(); raf=requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

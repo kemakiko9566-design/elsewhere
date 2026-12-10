@@ -55,6 +55,29 @@
             </div>
           </div>
         </article>
+        <article class="showcase">
+          <a class="demo-art water-demo" href="./examples/ambient-water-drop/" aria-label="运行 Ambient 液滴停靠">
+            <svg viewBox="0 0 360 220" aria-hidden="true">
+              <path d="M0 22H360" stroke="#92929c" stroke-width="1"/>
+              <rect x="130" y="22" width="100" height="26" rx="13" fill="#0e0e11"/>
+              <g fill="#b9a1e2"><rect x="142" y="31" width="2" height="8" rx="1"/><rect x="147" y="27" width="2" height="16" rx="1"/><rect x="152" y="30" width="2" height="10" rx="1"/></g>
+              <text x="164" y="38" fill="#e7e5ef" font-size="9">Ambient</text>
+              <path d="M166 93Q180 80 194 93Q206 103 198 115Q180 140 162 115Q154 103 166 93Z" fill="#0e0e11"/>
+              <path d="M135 169Q158 176 180 172Q202 176 225 169" fill="none" stroke="#b9a1e2" stroke-opacity=".55"/>
+              <rect x="165" y="166" width="30" height="2" rx="1" fill="#aaa3b6"/>
+              <text x="180" y="204" text-anchor="middle" fill="#bcb8c8" font-size="10">磁吸 · 液滴 · 涟漪</text>
+            </svg>
+          </a>
+          <div class="demo-copy">
+            <p class="stack">JavaScript · SVG Gooey · Spring</p>
+            <h3>Ambient 液滴停靠</h3>
+            <p>把灵动岛拖进顶部边缘：两侧收窄成水滴，融入边栏，再用一圈轻微涟漪带出隐藏横线。</p>
+            <div class="links">
+              <a class="primary" href="./examples/ambient-water-drop/">运行案例</a>
+              <a href="./notes/ambient-water-drop.html">阅读原理</a>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section class="section notes" id="notes" aria-labelledby="notes-heading">
@@ -62,6 +85,10 @@
         <article class="note-row">
           <h3><a href="./notes/voice-reactive.html">从麦克风波形到 Shader 球体</a></h3>
           <p>拆解音量采样、半径缓动和 Shader uniform 是怎么接在一起的。</p>
+        </article>
+        <article class="note-row">
+          <h3><a href="./notes/ambient-water-drop.html">让灵动岛像水滴一样融入边缘</a></h3>
+          <p>拆解磁吸与展开的独立状态、可反向的弹簧形变，以及液滴消失后出现的涟漪。</p>
         </article>
       </section>
     </main>
