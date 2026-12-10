@@ -10,6 +10,8 @@
 - **[案例目录](./examples)**：每个独立的小实验都待在自己的子目录里，互不干扰。包括用 p5.js 和 Shader Park 写的语音响应背景，以及用 SVG Gooey 与 Spring 写的 Ambient 液滴停靠。
 - **[学习笔记](./notes)**：记录做这些案例时踩过的坑、拆解的实现原理和参考资料。
 - **[公共样式](./assets/site.css)**：让首页和笔记保持清爽阅读体验的基础样式。
+- **[公共案例阅读器](./assets/case-viewer.js)**：案例共享的源码加载、行号、鼠标与键盘分栏；布局样式在 `assets/case-viewer.css`。
+- **[开发工具](./tools)**：本地静态预览和发布前检查，不需要安装构建依赖。
 
 ## 在本地跑起来
 
@@ -42,6 +44,38 @@ node tools/preview.mjs
 1. 新案例放在 `examples/<名称>/`，用 `index.html` 作为打开后的入口，相关源码放在同一目录。语音案例的 `stage.html` 是嵌入在右侧的运行页，`sketch.js` 同时用于运行和左侧源码展示。
 2. 新笔记放在 `notes/`，再到首页加上案例或笔记链接。站内链接使用相对路径，适配线上 `/elsewhere/` 子路径。
 3. 用 `node tools/preview.mjs` 在本地检查。`test/` 用来留本地草稿，Git 会忽略这个目录。
+
+## 目录约定与扩展
+
+```text
+index.html                    首页与案例目录
+assets/
+  site.css                    首页和笔记的公共样式
+  case-viewer.css             共享的案例双栏布局
+  case-viewer.js              共享的源码阅读与分栏交互
+examples/
+  <案例名>/
+    index.html                案例入口，接入公共阅读器
+    stage.html                可单独打开的运行页
+    ...                       仅属于这个案例的脚本、样式、图片
+notes/
+  <主题>.html                 实现笔记，可以对应一个或多个案例
+tools/
+  preview.mjs                 本地预览
+  check.mjs                   站内链接、源码路径与 JavaScript 语法检查
+```
+
+案例目录使用稳定的小写连字符名称。每个案例拥有自己的运行资源，避免相互引用其他案例的内部文件；确实需要多个案例复用的代码才放入 `assets/`。公共阅读器通过源码栏的 `data-source` 指定相对源码地址，预览通过 iframe 指向本案例的 `stage.html`。
+
+新增案例时，在首页添加入口；需要解释原理时，再添加笔记。当前保持手写静态 HTML，方便独立打开与直接部署。案例多到首页需要筛选、分页，或目录信息需要在多处复用时，再引入统一目录数据和静态生成步骤，不必提前换成大型应用框架。
+
+发布前运行：
+
+```bash
+node tools/check.mjs
+```
+
+检查会覆盖所有公开页面的相对链接、页面内锚点、源码阅读器地址和 JS 语法。GitHub Actions 会在 PR 和推送到 main 时自动运行同一检查。实际动效与需要权限的功能仍需在浏览器中检查。
 
 ## GitHub Pages
 

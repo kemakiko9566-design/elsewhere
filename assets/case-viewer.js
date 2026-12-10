@@ -5,7 +5,7 @@ const divider = document.getElementById('case-divider');
 async function showSource() {
   const status = document.getElementById('source-status');
   try {
-    const response = await fetch('./sketch.js');
+    const response = await fetch(sourcePane.dataset.source);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const code = (await response.text()).replace(/\r\n/g, '\n').replace(/\n$/, '');
     document.getElementById('source-code').textContent = code;
