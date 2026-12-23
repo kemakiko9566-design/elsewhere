@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI 布局与间距参考 · Elsewhere</title>
+    <link rel="stylesheet" href="../assets/site.css">
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="wordmark" href="../">Elsewhere</a>
+      <nav aria-label="站内导航"><a href="../#examples">交互案例</a><a href="../#notes">学习笔记</a></nav>
+    </header>
+    <main class="article wrap">
+      <h1>UI 布局与间距参考</h1>
+      <p class="lead">改页面时，先找遇到的问题。下面收录了 13 份官方指南，标有「起点」的是最初的六份。</p>
+      <h2>窗口变窄，哪些内容该换行？</h2>
+      <p><a href="https://developer.apple.com/design/human-interface-guidelines/layout"><strong>Apple HIG · 布局</strong></a> · 起点<br>先找内容的对齐线，再检查安全区域和文字放大后的可用空间。</p>
+      <p><a href="https://m3.material.io/foundations/layout/canonical-examples/overview"><strong>Material 3 · 典型布局</strong></a> · 起点<br>列表和详情在宽屏上能并排显示，窄屏上怎么保留浏览顺序？从这里挑布局。</p>
+      <p><a href="https://design-system.service.gov.uk/styles/layout/"><strong>GOV.UK · 页面结构</strong></a><br>正文旁要放一列辅助信息时，参考主栏与侧栏的比例。</p>
+      <p><a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"><strong>W3C · 内容重排</strong></a><br>把视口缩到 320 CSS 像素宽，检查阅读普通段落时是否还要左右滚动。文档也解释了表格、地图等例外。</p>
+
+      <h2>图标、按钮和分组之间留多少空？</h2>
+      <p><a href="https://fluent2.microsoft.design/layout"><strong>Microsoft Fluent 2 · 布局</strong></a> · 起点<br>用 4px 节奏检查控件内边距，再比较同组按钮和不同组之间的距离。</p>
+      <p><a href="https://carbondesignsystem.com/building-blocks/foundations/spacing/overview"><strong>IBM Carbon · 间距</strong></a> · 起点<br>对照间距刻度，给组件内部的小间隙和页面区块间的大留白选值。</p>
+      <p><a href="https://atlassian.design/foundations/spacing/"><strong>Atlassian · 间距变量</strong></a> · 起点<br>多个组件反复出现相同像素值时，看看如何统一命名和复用。</p>
+      <p><a href="https://spectrum.adobe.com/page/spacing/"><strong>Adobe Spectrum · 间距</strong></a><br>对照不同尺度下的间距，检查控件变大时周围的留白是否协调。</p>
+
+      <h2>主栏和侧栏怎么分？</h2>
+      <p><a href="https://ant.design/docs/spec/layout/"><strong>Ant Design · 24 栏布局</strong></a> · 起点<br>试着把主栏和侧栏分成 16 栏与 8 栏，再换成 18 栏与 6 栏，观察标题何时折行。</p>
+      <p><a href="https://designsystem.digital.gov/utilities/layout-grid/"><strong>USWDS · 布局栅格</strong></a><br>从容器、行、列开始搭页面，再单独调整列间距。</p>
+      <p><a href="https://getbootstrap.com/docs/5.3/layout/grid/"><strong>Bootstrap · 12 栏栅格</strong></a><br>把上面的 16 + 8 换成 8 + 4，比较两套写法如何表达相同的宽度比例。</p>
+
+      <h2>断点跟着窗口还是组件？</h2>
+      <p><a href="https://tailwindcss.com/docs/responsive-design"><strong>Tailwind CSS · 响应式设计</strong></a><br>先写窄屏默认样式，再按断点增加列数，适合页面整体随窗口变化的场景。</p>
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries"><strong>MDN · CSS 容器查询</strong></a><br>同一张卡片既出现在主栏又出现在侧栏时，让它根据父容器宽度调整排列。</p>
+
+      <h2>练习一下</h2>
+      <p>打开<a href="../examples/ambient-water-drop/">液滴停靠案例</a>，保持浏览器窗口大小不变，拖动源码与预览之间的分隔线。观察预览区变窄时，哪些控件最先挤在一起。试着给这些控件选一个切换布局的宽度，再想想窗口断点能否捕捉到这次变化。</p>
+      <div class="links"><a href="../#notes">返回学习笔记</a></div>
+    </main>
+  </body>
+</html>
