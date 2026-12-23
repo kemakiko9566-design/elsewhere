@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="编辑键帽、字符画和照片组件，导出独立网页。">
+    <title>网页组件工作台 · Elsewhere</title>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/case-viewer.css">
+    <script src="../../assets/case-viewer.js" defer></script>
+  </head>
+  <body class="case-page">
+    <header class="case-header">
+      <a class="case-back" href="../../#examples">返回案例</a>
+      <h1>网页组件工作台</h1>
+      <a href="./components.js">组件脚本</a>
+    </header>
+    <main class="case-layout" style="--source-width:34%">
+      <section class="case-pane source-pane" id="source-pane" data-source="./components.js" aria-labelledby="source-heading">
+        <header class="pane-header">
+          <h2 id="source-heading">Web Components</h2>
+          <span class="source-filename">components.js</span>
+        </header>
+        <p class="source-status" id="source-status" role="status">正在加载源码…</p>
+        <div class="source-reader" id="source-reader" role="region" aria-label="components.js 完整源码" tabindex="0" hidden>
+          <pre class="line-numbers" aria-hidden="true" id="source-lines"></pre>
+          <pre class="source-code"><code id="source-code"></code></pre>
+        </div>
+      </section>
+      <div class="case-divider" id="case-divider" role="separator" aria-label="调整源码栏宽度" aria-controls="source-pane" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34" tabindex="0"></div>
+      <section class="case-pane stage-pane" aria-labelledby="stage-heading">
+        <header class="pane-header">
+          <h2 id="stage-heading">运行效果</h2>
+          <a href="./stage.html" target="_blank" rel="noopener noreferrer">独立打开 ↗</a>
+        </header>
+        <iframe class="case-stage" src="./stage.html" title="网页组件预览"></iframe>
+      </section>
+    </main>
+  </body>
+</html>
