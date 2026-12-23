@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Elsewhere · 组件库</title>
+  <script src="components.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 1440px;
+      padding: 3vw 4vw;
+      color: #151616;
+      font: 15px/1.55 system-ui;
+      background: #f8f9fb;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+    }
+    b {
+      color: #143def;
+      font: 700 14px monospace;
+    }
+    h1 {
+      font-size: 34px;
+      margin: 0;
+    }
+    button,
+    a {
+      background: white;
+      color: #212327;
+      border: 1px solid #ddd;
+      padding: 10px 16px;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button.active,
+    footer button {
+      background: #143def;
+      color: white;
+    }
+    nav {
+      margin: 25px 0;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 18px;
+    }
+    section {
+      display: grid;
+      place-items: center;
+      min-height: 420px;
+      padding: 28px;
+      background: white;
+      border: 1px solid #ddd;
+      overflow: hidden;
+    }
+    aside {
+      padding: 18px;
+      background: white;
+      border: 1px solid #ddd;
+    }
+    textarea,
+    input,
+    select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #d2d7dd;
+      font: inherit;
+      margin: 5px 0 12px;
+    }
+    input[type="color"] {
+      height: 42px;
+    }
+    footer {
+      margin: 18px 0;
+    }
+    #code {
+      font: 14px monospace;
+    }
+    small {
+      color: #606672;
+    }
+    #view {
+      width: 100%;
+      text-align: center;
+    }
+    section.glass {
+      background:
+        radial-gradient(circle at 30% 65%, #96b1ff, transparent 45%),
+        radial-gradient(circle at 69% 25%, #ff9e69, transparent 35%), #ededf8;
+    }
+    section.story {
+      padding: 0;
+    }
+    @media (max-width: 820px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      section {
+        min-height: 280px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+  <header>
+    <h1>Elsewhere　/　组件库</h1>
+    <a href="./components.js">组件源码 ↗</a>
+  </header>
+  <nav></nav>
+  <main>
+    <section><div id="view"></div></section>
+    <aside>
+      <b id="name"></b>
+      <p id="tips"></p>
+      <div id="fields"></div>
+      <button id="reset">恢复示例</button>
+    </aside>
+  </main>
+  <footer>
+    <button id="save">导出独立网页</button
+    ><button id="copy">复制调用代码</button
+    ><a href="components.js" download>下载组件脚本</a
+    ><small id="feedback"></small>
+  </footer>
+  <small
+    >每页只引入一次 components.js。图片在浏览器内处理。修改后请导出保存。</small
+  ><textarea id="code" rows="5" readonly></textarea>
+  <script src="./editor.js"></script>
+</html>
