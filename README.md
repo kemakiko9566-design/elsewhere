@@ -48,6 +48,12 @@ node tools/preview.mjs
 - [游戏与软件图板](./examples/hackathon-visual-atlas/games-software.html)：游戏 G1–G9 世界先行 + 软件 S1–S7 系统证明（21 张卡），配套文档 [games-software.md](./examples/hackathon-visual-atlas/docs/games-software.md)，图片为公开来源外链，仅作学习参考，版权与游戏 IP 归权利方所有。
 - [研究笔记](./notes/hackathon-visual-atlas.html)：十种机制、第一性原理结论与文档索引。
 
+## 公众号黑客松推文三版
+
+- [源码与运行效果](./examples/wechat-hackathon-styles/)：公众号板块案例。AdventureX、OpenAI DevDay、Luma 分别拆解、互不融合，同一虚构活动各做一版手机端公众号长推文样例（1080px 长图切片式排版），宣言型、代码型、RSVP 型可切换对照，示例数据全部虚构脱敏。
+- [独立演示](./examples/wechat-hackathon-styles/stage.html)：三版推文切换，宣言标题 → 身份 → 数字墙 → 信息 → 报名入口。
+- [拆解笔记](./notes/wechat-hackathon-styles.html)：创作意图、文案/页面结构、视觉、为什么有效、适合借鉴、不适合照搬、一句话公式、三者对照表与公众号承接方式（正文长图切片 + SVG 互动、文末阅读原文跳 H5、二维码报名）。
+
 ## 接下来想做的事
 
 - [x] 搭建零构建依赖的静态目录与本地预览脚本

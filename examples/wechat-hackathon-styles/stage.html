@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公众号黑客松推文三版 · 独立演示</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #ececf1; color: #1c1c1e; }
+  .bar { position: sticky; top: 0; z-index: 9; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); padding: 12px 16px; border-bottom: 1px solid rgba(60,60,67,.12); }
+  .bar h1 { font-size: 16px; margin-bottom: 4px; }
+  .bar p { font-size: 12px; color: #6e6e73; margin-bottom: 10px; }
+  .switch { display: flex; gap: 8px; }
+  .switch button { flex: 1; min-height: 44px; border: 1px solid rgba(60,60,67,.18); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: #1c1c1e; color: #fff; border-color: #1c1c1e; }
+  .phone { max-width: 430px; margin: 16px auto 40px; background: #fff; box-shadow: 0 8px 32px rgba(0,0,0,.14); overflow: hidden; }
+  .wx-head { padding: 14px 20px 10px; border-bottom: 1px solid #f0f0f3; }
+  .wx-head .t { font-size: 19px; font-weight: 700; line-height: 1.4; }
+  .wx-head .m { font-size: 12px; color: #9a9aa0; margin-top: 6px; }
+  .slice { position: relative; }
+  .slice + .slice { border-top: 1px dashed rgba(127,127,140,.45); }
+  .slice::after { content: attr(data-slice); position: absolute; top: 6px; right: 8px; font-size: 10px; letter-spacing: .04em; color: rgba(150,150,160,.85); background: rgba(255,255,255,.14); padding: 1px 6px; border-radius: 999px; }
+  .hidden { display: none; }
+  .qr { width: 116px; height: 116px; margin: 14px auto 8px; border-radius: 10px; background:
+    repeating-conic-gradient(#1c1c1e 0 25%, #fff 0 50%) 0 0/18px 18px; border: 8px solid #fff; outline: 1px solid rgba(60,60,67,.2); }
+  .foot-note { text-align: center; font-size: 12px; color: #9a9aa0; padding: 10px 20px 22px; line-height: 1.7; }
+
+  /* —— AdventureX 版：夜空星轨 · 宣言型 —— */
+  .v-adv .hero { background: radial-gradient(120% 90% at 80% 0%, #1d2a52 0%, #070b1d 55%, #04060f 100%); color: #fff; padding: 26px 24px 34px; overflow: hidden; }
+  .v-adv .meta-row { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .18em; color: #aebadd; }
+  .v-adv .trails { height: 120px; margin: 18px -24px 6px; background:
+    linear-gradient(115deg, transparent 46%, rgba(255,138,61,.9) 47%, transparent 48.5%),
+    linear-gradient(115deg, transparent 56%, rgba(255,255,255,.85) 57%, transparent 58.5%),
+    linear-gradient(115deg, transparent 66%, rgba(94,234,212,.8) 67%, transparent 68.5%),
+    radial-gradient(2px 2px at 18% 30%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 62% 18%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 84% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 38% 62%, #cdd8ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 74% 76%, #cdd8ff 50%, transparent 51%); }
+  .v-adv .hero h2 { font-size: 40px; line-height: 1.18; font-weight: 800; letter-spacing: .01em; }
+  .v-adv .hero .sub { margin-top: 12px; font-size: 15px; line-height: 1.8; color: #c6d0ef; }
+  .v-adv .body { padding: 26px 24px; }
+  .v-adv .body h3 { font-size: 21px; margin-bottom: 10px; }
+  .v-adv .body p { font-size: 15px; line-height: 1.9; color: #33333a; }
+  .v-adv .body p + p { margin-top: 10px; }
+  .v-adv .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #e8e8ee; border-block: 1px solid #e8e8ee; }
+  .v-adv .nums div { background: #0a0f24; color: #fff; padding: 20px; }
+  .v-adv .nums b { display: block; font-size: 30px; font-variant-numeric: tabular-nums; }
+  .v-adv .nums span { font-size: 12px; color: #aebadd; }
+  .v-adv .cta { background: #070b1d; color: #fff; text-align: center; padding: 30px 24px 8px; }
+  .v-adv .cta h3 { font-size: 22px; }
+  .v-adv .cta p { font-size: 13px; color: #aebadd; margin-top: 8px; line-height: 1.8; }
+
+  /* —— OpenAI DevDay 版：黑底方括号 · 代码型 —— */
+  .v-oai { background: #000; color: #fff; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .v-oai .slice { padding: 30px 24px; }
+  .v-oai .tag { font-size: 12px; color: #8e8e93; letter-spacing: .08em; }
+  .v-oai h2 { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 34px; line-height: 1.25; font-weight: 700; margin-top: 14px; }
+  .v-oai .accent { color: #4da3ff; }
+  .v-oai .lead { margin-top: 14px; font-size: 14px; line-height: 1.9; color: #c7c7cc; }
+  .v-oai .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+  .v-oai .stats b { display: block; font-size: 24px; }
+  .v-oai .stats span { font-size: 11px; color: #8e8e93; }
+  .v-oai .mod { border: 1px solid #2c2c2e; border-radius: 12px; padding: 16px; margin-top: 12px; }
+  .v-oai .mod .k { color: #30d158; font-size: 12px; }
+  .v-oai .mod h3 { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 17px; margin: 6px 0; }
+  .v-oai .mod p { font-size: 13px; line-height: 1.8; color: #c7c7cc; }
+  .v-oai .term { background: #0a0a0c; border: 1px solid #2c2c2e; border-radius: 12px; padding: 16px; font-size: 13px; line-height: 2; }
+  .v-oai .term .g { color: #30d158; } .v-oai .term .o { color: #ff9f0a; }
+  .v-oai .cta { text-align: center; }
+  .v-oai .cta .btn { display: inline-block; margin-top: 16px; background: #fff; color: #000; border-radius: 999px; padding: 13px 34px; font-weight: 700; font-size: 15px; }
+
+  /* —— Luma 版：封面卡 · RSVP 型 —— */
+  .v-luma { background: linear-gradient(180deg, #f3efff 0, #fff 340px); padding: 20px 18px 6px; }
+  .v-luma .cover { border-radius: 20px; height: 210px; background:
+    radial-gradient(90% 120% at 15% 10%, #ffd9a0 0, transparent 55%),
+    radial-gradient(90% 120% at 88% 90%, #7dd3fc 0, transparent 55%),
+    linear-gradient(135deg, #6d5df6, #312e81); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; }
+  .v-luma .cover .k { font-size: 11px; letter-spacing: .22em; opacity: .85; }
+  .v-luma .cover h2 { font-size: 30px; line-height: 1.25; margin-top: 6px; }
+  .v-luma .host { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 14px; }
+  .v-luma .ava { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 700; flex: none; }
+  .v-luma .rows { margin-top: 16px; background: #fff; border: 1px solid rgba(60,60,67,.1); border-radius: 16px; padding: 6px 16px; }
+  .v-luma .row { display: flex; gap: 12px; align-items: center; padding: 13px 0; font-size: 14px; }
+  .v-luma .row + .row { border-top: 1px solid #f0f0f3; }
+  .v-luma .row svg { flex: none; color: #6d5df6; }
+  .v-luma .row small { display: block; color: #8e8e93; font-size: 12px; margin-top: 2px; }
+  .v-luma .rsvp { display: block; width: 100%; margin-top: 16px; min-height: 52px; border: 0; border-radius: 999px; background: #1c1c1e; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .v-luma .desc { padding: 20px 4px 4px; font-size: 15px; line-height: 1.9; color: #33333a; }
+  .v-luma .wall { display: flex; align-items: center; margin-top: 14px; }
+  .v-luma .wall .ava { border: 2px solid #fff; margin-left: -8px; }
+  .v-luma .wall .ava:first-child { margin-left: 0; }
+  .v-luma .wall span { margin-left: 12px; font-size: 13px; color: #6e6e73; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <h1>公众号板块 · 黑客松推文三版</h1>
+    <p>同一虚构活动，三种表达分别成立、互不融合。虚线为 1080px 长图切片边界，手机阅读宽度。</p>
+    <div class="switch" role="group" aria-label="切换推文版本">
+      <button type="button" data-v="adv" aria-pressed="true">AdventureX 版</button>
+      <button type="button" data-v="oai" aria-pressed="false">OpenAI 版</button>
+      <button type="button" data-v="luma" aria-pressed="false">Luma 版</button>
+    </div>
+  </div>
+
+  <!-- AdventureX：宣言 → 身份 → 数字墙 → 信息 → 报名 -->
+  <article class="phone v-adv" id="v-adv">
+    <div class="wx-head"><p class="t">把周末还给想法本身</p><p class="m">示例公众号 · 2026-12-25</p></div>
+    <section class="slice hero" data-slice="切片 01 · 1080×1350">
+      <div class="meta-row"><span>ECHO HACK</span><span>示例城市 · 48H</span></div>
+      <div class="trails" aria-hidden="true"></div>
+      <h2>把周末<br>还给想法本身</h2>
+      <p class="sub">招募 120 名不甘心只做观众的人。用一个周末，把脑子里那个想法做成真的。</p>
+    </section>
+    <section class="slice body" data-slice="切片 02 · 1080×1080">
+      <h3>我们招募的不是选手</h3>
+      <p>是那种凌晨两点还会为一个点子爬起来记笔记的人。绩点、排期、会议纪要——这个周末，它们都不在场。</p>
+      <p>现场有热咖啡、夜宵、旧唱片和一面写满想法的墙。你只带电脑和好奇心，其余我们承担。</p>
+    </section>
+    <section class="slice" data-slice="切片 03 · 数字墙">
+      <div class="nums">
+        <div><b>120</b><span>名创造者</span></div>
+        <div><b>48h</b><span>连续创造</span></div>
+        <div><b>¥30,000</b><span>示例奖金池</span></div>
+        <div><b>0</b><span>报名费 · 食宿全包</span></div>
+      </div>
+    </section>
+    <section class="slice body" data-slice="切片 04 · 信息">
+      <h3>赛道与日程</h3>
+      <p>AI 工具、硬件小物、城市生活三条赛道。周六上午组队开工，周日傍晚 Demo 之夜，现场投票。</p>
+      <p>滚动录取，额满即止。审核只看一件事：你想做的东西，是不是真的让你睡不着。</p>
+    </section>
+    <section class="slice cta" data-slice="切片 05 · 报名">
+      <h3>扫码申请席位</h3>
+      <p>或点击文末「阅读原文」填写申请表<br>示例二维码 · 非真实入口</p>
+      <div class="qr" aria-hidden="true"></div>
+    </section>
+    <p class="foot-note">示例活动信息为虚构脱敏数据<br>阅读原文 → H5 报名页</p>
+  </article>
+
+  <!-- OpenAI DevDay：时代判断 → 规模数字 → 模块 → Demo → 报名 -->
+  <article class="phone v-oai hidden" id="v-oai">
+    <div class="wx-head" style="background:#000;border-color:#2c2c2e">
+      <p class="t" style="color:#fff">[ echo_hack ] 2027</p><p class="m">示例公众号 · 2026-12-25</p>
+    </div>
+    <section class="slice" data-slice="切片 01 · 1080×1350">
+      <p class="tag">[ MANIFESTO ]</p>
+      <h2>这是成为<br><span class="accent">builder</span> 的<br>最好时代。</h2>
+      <p class="lead">模型、工具链与分发渠道第一次同时就绪。缺的只是一个周末，和一群认真做东西的人。</p>
+      <div class="stats">
+        <div><b>120</b><span>builders</span></div>
+        <div><b>48h</b><span>ship window</span></div>
+        <div><b>03</b><span>tracks</span></div>
+      </div>
+    </section>
+    <section class="slice" data-slice="切片 02 · 模块">
+      <p class="tag">[ TRACKS ]</p>
+      <div class="mod"><p class="k">track_01</p><h3>AI 工具</h3><p>把模型能力做成可交付的产品，而不是演示稿。</p></div>
+      <div class="mod"><p class="k">track_02</p><h3>硬件小物</h3><p>传感器、开发板与真实世界的接口。</p></div>
+      <div class="mod"><p class="k">track_03</p><h3>城市生活</h3><p>为示例城市的日常问题写可运行的答案。</p></div>
+    </section>
+    <section class="slice" data-slice="切片 03 · Demo">
+      <p class="tag">[ LIVE DEMO ]</p>
+      <div class="term" style="margin-top:14px">
+        <span class="g">$</span> echo init my-idea<br>
+        <span class="g">$</span> echo build --in 48h<br>
+        <span class="o">→</span> demo ready. ship it.
+      </div>
+      <p class="lead">周日傍晚，每支队伍 3 分钟现场演示。只看运行中的产品，不看 PPT。</p>
+    </section>
+    <section class="slice cta" data-slice="切片 04 · 报名">
+      <p class="tag">[ APPLY ]</p>
+      <h2 style="font-size:26px">席位 120，滚动录取。</h2>
+      <span class="btn">阅读原文报名</span>
+      <div class="qr" aria-hidden="true"></div>
+      <p class="lead" style="font-size:12px">示例二维码 · 非真实入口</p>
+    </section>
+  </article>
+
+  <!-- Luma：封面卡 → 时间地点 → RSVP → 描述 → 社交证明 -->
+  <article class="phone v-luma hidden" id="v-luma">
+    <div class="wx-head" style="border:0"><p class="t">Echo Hack 造物者周末</p><p class="m">示例公众号 · 2026-12-25</p></div>
+    <section class="slice" data-slice="切片 01 · 封面卡" style="padding:0">
+      <div class="cover">
+        <p class="k">ECHO HACK · 2027</p>
+        <h2>造物者周末<br>48 小时黑客松</h2>
+      </div>
+      <div class="host">
+        <span class="ava" style="background:#6d5df6">E</span>
+        <p><strong>Echo 社群</strong> 主办<br><small style="color:#8e8e93">示例主办方 · 已举办 6 场活动</small></p>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <p>2027 年 3 月 13 日 周六 09:00<small>至 3 月 14 日 21:00 · 示例时间</small></p>
+        </div>
+        <div class="row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <p>示例城市 · 创新中心 3F<small>地铁示例站步行 5 分钟</small></p>
+        </div>
+        <div class="row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 14.7c1.6.7 2.5 2 2.8 4.3"/></svg>
+          <p>86 人已报名<small>席位 120 · 审核制 · 候补开放</small></p>
+        </div>
+      </div>
+      <button class="rsvp" type="button">报名参加</button>
+    </section>
+    <section class="slice" data-slice="切片 02 · 描述" style="padding:0">
+      <p class="desc">一个周末，三条赛道，120 名创造者。现场提供场地、网络、硬件借用与三餐；周日傍晚 Demo 之夜，现场投票选出最佳作品。</p>
+      <div class="wall" aria-hidden="true">
+        <span class="ava" style="background:#f59e0b">林</span>
+        <span class="ava" style="background:#0ea5e9">陈</span>
+        <span class="ava" style="background:#ec4899">苏</span>
+        <span class="ava" style="background:#22c55e">周</span>
+        <span class="ava" style="background:#8b5cf6">吴</span>
+        <span>示例参与者 · 报名后自动加日历与提醒</span>
+      </div>
+      <div class="qr" aria-hidden="true"></div>
+      <p class="foot-note">长按识别示例二维码报名<br>或点击文末「阅读原文」</p>
+    </section>
+  </article>
+
+<script>
+  const buttons = document.querySelectorAll(".switch button");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      ["adv", "oai", "luma"].forEach((v) => {
+        document.getElementById("v-" + v).classList.toggle("hidden", v !== btn.dataset.v);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+</script>
+</body>
+</html>
