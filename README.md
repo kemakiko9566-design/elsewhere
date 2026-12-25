@@ -45,6 +45,7 @@ node tools/preview.mjs
 - [顶尖公司图板](./examples/hackathon-visual-atlas/companies.html)：Apple、Samsung、Teenage Engineering 等十家公司的细节与品位拆解，配套文档 [top-companies.md](./examples/hackathon-visual-atlas/docs/top-companies.md) 与 [teenage-engineering.md](./examples/hackathon-visual-atlas/docs/teenage-engineering.md)（第 12 类机关玩具型深拆），图片为公开来源外链，仅作学习参考。
 - [包豪斯海报图板](./examples/hackathon-visual-atlas/bauhaus.html)：包豪斯本体 7 种海报风格 + 瑞士国际主义后代，配套文档 [bauhaus-posters.md](./examples/hackathon-visual-atlas/docs/bauhaus-posters.md)，图片为公开来源外链，仅作学习参考。
 - [现代海报图板](./examples/hackathon-visual-atlas/modern-posters.html)：1945→今天 12 种海报机制，配套文档 [modern-posters.md](./examples/hackathon-visual-atlas/docs/modern-posters.md)，图片为公开来源外链，仅作学习参考。
+- [游戏与软件图板](./examples/hackathon-visual-atlas/games-software.html)：游戏 G1–G9 世界先行 + 软件 S1–S7 系统证明（21 张卡），配套文档 [games-software.md](./examples/hackathon-visual-atlas/docs/games-software.md)，图片为公开来源外链，仅作学习参考，版权与游戏 IP 归权利方所有。
 - [研究笔记](./notes/hackathon-visual-atlas.html)：十种机制、第一性原理结论与文档索引。
 
 ## 接下来想做的事

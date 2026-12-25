@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>游戏与软件公司视觉图板</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f5f5f5;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}h1{font-size:30px;margin:0 0 8px}header p{color:#aaa;line-height:1.7}
+nav{max-width:1100px;margin:auto;padding:0 20px 4px;display:flex;flex-wrap:wrap;gap:10px}nav a{color:#0a84ff}
+.grid{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#1a1a1a;border:1px solid #2c2c2c;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;display:block;background:#222}
+.card .b{padding:16px}.tag{font-size:12px;letter-spacing:.14em;color:#0a84ff}.card h2{font-size:19px;margin:6px 0}.card p{color:#bbb;line-height:1.7;font-size:14.5px;margin:0}
+.sw{display:flex;gap:6px;margin-top:12px}.sw i{width:26px;height:14px;border-radius:4px;display:block}
+.src{font-size:12px;color:#777;margin-top:8px}
+</style></head><body>
+<header><h1>游戏与软件公司视觉图板</h1><p>游戏卖可进入的时间，软件卖可托付的效率。G1–G9 世界先行，S1–S7 系统证明。图片为公开来源外链，逐件标注来源性质，仅作学习参考，版权与游戏 IP 归权利方。配合《游戏与软件公司视觉拆解》阅读。</p></header>
+<nav><a href="./stage.html">十种机制图板</a><a href="./companies.html">顶尖公司图板</a><a href="./bauhaus.html">包豪斯海报图板</a><a href="./modern-posters.html">现代海报图板</a><a href="./docs/games-software.md">游戏与软件拆解文档</a><a href="../../notes/hackathon-visual-atlas.html">研究笔记</a></nav>
+<div class="grid" id="g"></div>
+<script>
+const D=[
+["G1 玩具世界型","任天堂","红白、圆润、角色即资产：儿童向的本质是低认知负荷的确定性。","https://comicbook.com/wp-content/uploads/sites/4/2023/11/b6d11a45-6962-481a-9104-f3c415e2c840.png",["#e60012","#ffffff","#111111","#f5c542"],"官方美术/第三方托管"],
+["G2 衰败仪式型","FromSoftware《艾尔登法环》","废墟、克制、墓碑字：难度即身份过滤。","https://substackcdn.com/image/fetch/$s_!bZxn!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F76267049-57b9-4247-a0a8-a3edccee6160_1394x748.jpeg",["#1a1712","#c8a85a","#5a5148","#e8e0cc"],"官方美术/第三方托管"],
+["G3 作者手绘型","Supergiant《Hades》","一只手画的世界，笔触就是防伪。","https://www.videogameschronicle.com/files/2020/08/Hades.jpg",["#14101e","#e33e2b","#f2b705","#7ac7c4"],"官方美术/第三方托管"],
+["G4 平台货架型","Valve / Steam","货架加收藏柜：贴纸徽章是社区资产经济。","https://steamcdn-a.akamaihd.net/steamcommunity/public/images/steamworks_docs/english/library_capsule_example2.jpg",["#171a21","#1b2838","#66c0f4","#c7d5e0"],"官方 Steamworks 文档图"],
+["G5 赛事工业型","Riot 电竞","赛季主视觉加皮肤流水线：年度加冕的工业化。","https://pbs.twimg.com/media/G0d3mF6bgAI2FXN.jpg",["#0a1428","#c89b3c","#f0e6d2","#ff4655"],"官方发布/第三方托管"],
+["G6 版本流水线型","米哈游 / HoYoverse","立绘模板化、版本 PV 节奏：每版本更新的角色宇宙。","https://www.gematsu.com/wp-content/uploads/2023/03/Honkai-Star-Rail_2023_03-24-23_011.jpg",["#10131f","#7ac7c4","#f2d38a","#ffffff"],"官方美术/第三方托管"],
+["G7 极简符号型","Team Cherry《空洞骑士》","一图一字建世界：小团队唯一可复制的资产打法。","https://i.ytimg.com/vi/uHnR5-k527w/maxresdefault.jpg",["#0d1420","#e8f0f2","#5a7a8a","#111111"],"官方美术/第三方托管"],
+["G7 极简符号型","Toby Fox《Undertale》","像素加红心：符号即规则，粗糙即作者在场。","https://www.nme.com/wp-content/uploads/2021/04/Undertale-Credit-Toby-Fox-HERO@2000x1270.jpg",["#000000","#ffffff","#e33e2b","#f2b705"],"第三方，署名 Toby Fox"],
+["G8 奇观证明型","暴雪《守望先锋2》","电影级 CG 群像作预付款抵押。","https://blog.playstation.com/tachyon/2019/11/ow2-featured.jpg",["#f06414","#ffffff","#1b2838","#66c0f4"],"官方平台托管"],
+["G8 奇观证明型","CD Projekt《赛博朋克2077》","黄底黑字占领一色：奇观加暗号。","https://xboxwire.thesourcemediaassets.com/sites/2/2020/04/Cyberpunk2077-Keyart.jpg",["#fcee0a","#000000","#00f0ff","#ff003c"],"官方平台托管"],
+["G9 作者商标型","Kojima Productions","导演署名当商标：名字信任不等于笔触信任。","https://images.pushsquare.com/a676394115c1b/death-stranding-artwork-poster-ps4-playstation-4.900x.jpg",["#e8e4da","#111111","#8a8d8f","#c33"],"官方海报/第三方托管"],
+["S1 精密暗场","Linear","暗是拉满信噪比的舞台；模仿泛滥后信号正在贬值。","https://cdn.dribbble.com/userupload/44132867/file/original-8b1249116e84ad6578a3f734177061c5.png?crop=0x3-1440x1082&resize=1440x1595",["#08090a","#5e6ad2","#f5f5f5","#8a8d8f"],"第三方/Dribbble"],
+["S1 精密暗场","Raycast","命令面板即海报，唯一红是操作点。","https://www.raycast.com/uploads/launch-week/action-bar.png",["#07080a","#ff6363","#f5f5f5","#8a8d8f"],"官方"],
+["S2 亲和手绘","Notion","手绘对冲企业软件恐惧，文档即产品。","https://www.eesel.ai/_next/image?url=https%3A%2F%2Fcdn-public.eesel.ai%2F355ca1d8-3d7c-4618-973f-22c7b8780d42%2F48a0ef84-d2a4-48f0-9c4c-79c75fe7aa4d%2F984fcc9d881f4e219163b78383b4db91.webp&w=1680&q=75",["#ffffff","#111111","#f2ede4","#e33e2b"],"第三方"],
+["S3 在场证明","Figma","多人光标即品牌：有人在一起干活。","https://assets-global.website-files.com/5f16d69f1760cdba99c3ce6e/64a438dbcd212565bb667d0e_rhZdZxM5_lsmcKe4jTKgfD3m3sgJWVVh0pov7Ps18oBI2_3slKv2CAecHGf3pDXdWT9NBimaKWcSsqt5NqPsFT7vqh5N-MkNkMX_Y2GXV_tVxZLfmfdw03qsnBsMF-FgBxUBusFZJYuhk2Fvc7_pqM4.png",["#1e1e1e","#0acf83","#a259ff","#ffffff"],"第三方"],
+["S4 拟人叙事","Arc","工具做成角色连载养感情；2026-12-22 停服的完整样本。","https://www.cultofmac.com/wp-content/uploads/2023/07/theme-picker-e1690581053190-780x498.jpg",["#f2ede4","#ff7844","#111111","#7ac7c4"],"第三方/Cult of Mac"],
+["S5 基础设施优雅","Stripe","渐变网格加文档排版：基础设施的奢侈品。","https://pathmonk.com/wp-content/uploads/2024/05/saas-landing-pages-stripe.png",["#ffffff","#635bff","#0a2540","#00d4ff"],"第三方"],
+["S5 基础设施优雅","Vercel","黑白极简加生成材料，同一机制的另一极。","https://justinkabbani.com/images/tools/shots/vercel.webp",["#000000","#ffffff","#888888","#333333"],"第三方"],
+["S6 系统即品牌","Google Material 3","公开规范等于可审计秩序，系统本身是资产。","https://codelabs.developers.google.cn/static/color-contrast-accessibility/img/47b09d4389a6893a_856.png?hl=hi",["#fef7ff","#6750a4","#111111","#e8def8"],"官方/Google Codelabs"],
+["S7 暗号社区","Obsidian","图谱即身份，品牌不完成、社区续写。","https://forum.obsidian.md/uploads/default/optimized/1X/2ae37cc0fd2cbd0a058dded8b87ff93dc4563800_2_690x459.jpeg",["#1e1e2e","#a882ff","#f5f5f5","#5a5148"],"第三方/官方论坛用户帖"],
+["S7 暗号社区","GitHub 贡献图","绿色方块成地位符号——案例色如实呈现。","https://repository-images.githubusercontent.com/365509304/8b42eaab-780a-48f5-ba8d-975cd69a4efd",["#0d1117","#39d353","#f5f5f5","#8a8d8f"],"第三方"]
+];
+const g=document.getElementById('g');
+D.forEach(d=>{
+ const a=document.createElement('article');a.className='card';
+ const img=document.createElement('img');img.alt=d[1];img.loading='lazy';img.src=d[3];a.appendChild(img);
+ const b=document.createElement('div');b.className='b';
+ b.innerHTML='<div class="tag"></div><h2></h2><p></p><div class="sw"></div><div class="src"></div>';
+ b.querySelector('.tag').textContent=d[0];b.querySelector('h2').textContent=d[1];b.querySelector('p').textContent=d[2];
+ b.querySelector('.src').textContent='来源：'+d[5];
+ const sw=b.querySelector('.sw');d[4].forEach(c=>{const i=document.createElement('i');i.style.background=c;sw.appendChild(i);});
+ a.appendChild(b);g.appendChild(a);
+});
+</script></body></html>
