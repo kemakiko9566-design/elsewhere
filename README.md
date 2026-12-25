@@ -7,7 +7,7 @@
 ## 房间里有什么
 
 - **[首页](./index.html)**：所有交互案例和学习笔记的总入口。
-- **[案例目录](./examples)**：每个独立的小实验都待在自己的子目录里，互不干扰。包括用 p5.js 和 Shader Park 写的语音响应背景，用 SVG Gooey 与 Spring 写的 Ambient 液滴停靠，以及 KEMA UI 规范的参考实现。
+- **[案例目录](./examples)**：每个独立的小实验都待在自己的子目录里，互不干扰。包括用 p5.js 和 Shader Park 写的语音响应背景，用 SVG Gooey 与 Spring 写的 Ambient 液滴停靠，KEMA UI 规范的参考实现，以及黑客松视觉风格图板。
 - **[学习笔记](./notes)**：记录做这些案例时踩过的坑、拆解的实现原理和参考资料。
 - **[公共样式](./assets/site.css)**：让首页和笔记保持清爽阅读体验的基础样式。
 - **[公共案例阅读器](./assets/case-viewer.js)**：案例共享的源码加载、行号、鼠标与键盘分栏；布局样式在 `assets/case-viewer.css`。
@@ -36,6 +36,13 @@ node tools/preview.mjs
 - [源码与运行效果](./examples/kema-ui-spec/)：一页一屏、图表优先、矢量图标与傻瓜式交互的参考实现，示例数据全部虚构。
 - [独立演示](./examples/kema-ui-spec/stage.html)：进度环、堆叠条、快捷金额与底部页签。
 - [规范笔记](./notes/kema-ui-spec.html)：原则、颜色、字体、间距、组件、验收与脱敏，全部带编号。
+
+## 黑客松视觉风格图板
+
+- [源码与运行效果](./examples/hackathon-visual-atlas/)：十种视觉机制图板，案例图片为公开来源外链，仅作学习参考，版权归原作者所有。
+- [独立演示](./examples/hackathon-visual-atlas/stage.html)：图板独立页，内链三个原型与四份拆解文档。
+- [原型 A · 宣言运动型](./examples/hackathon-visual-atlas/prototype-a.html)、[原型 B · 代码原生型](./examples/hackathon-visual-atlas/prototype-b.html)、[原型 C · 活动产品型](./examples/hackathon-visual-atlas/prototype-c.html)：同一占位活动内容，三种互不混合的视觉语言。
+- [研究笔记](./notes/hackathon-visual-atlas.html)：十种机制、第一性原理结论与文档索引。
 
 ## 接下来想做的事
 

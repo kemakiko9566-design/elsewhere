@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B · 技术发布型（OpenAI 方向拆解原型）</title><style>
+*{box-sizing:border-box;margin:0}body{background:#111;color:#f5f5f5;font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:430px;margin:auto}section{min-height:100svh;padding:32px 24px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid #262626}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.meta{font-size:12px;letter-spacing:.14em;color:#a0a0a0;text-transform:uppercase}
+h1{font-size:46px;line-height:1.12;font-weight:650;margin:18px 0}h2{font-size:34px;line-height:1.2;margin:14px 0}
+p{font-size:15.5px;line-height:1.75;color:#c9c9c9}.blue{color:#0a84ff}
+.flow{font-family:ui-monospace,monospace;font-size:13px;border:1px solid #333;padding:16px;margin:24px 0;line-height:2}
+.modules{display:grid;gap:10px;margin-top:22px}.modules button{background:#171717;border:1px solid #2c2c2c;color:#f5f5f5;padding:18px;text-align:left;cursor:pointer;font-size:16px}
+.modules button.on{border-color:#0a84ff}.modules small{display:block;color:#999;margin-top:6px;font-family:ui-monospace,monospace}
+#output{font-family:ui-monospace,monospace;font-size:13px;line-height:1.9;color:#c9c9c9;border-left:2px solid #0a84ff;padding-left:14px;margin-top:20px;min-height:74px}
+.btn{display:inline-block;margin-top:26px;background:#f5f5f5;color:#111;padding:13px 24px;border-radius:999px;font-weight:650;text-decoration:none;font-family:ui-monospace,monospace}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2c2c2c;margin-top:24px}.stats div{background:#111;padding:18px}.stats b{font-size:28px;display:block}.stats span{font-size:12px;color:#999}
+</style></head><body><main>
+<section><p class="meta mono">System / Ready</p><h1>从想法<br>到实现 <span class="blue">[ ship ]</span></h1>
+<p>这是把想法变成可运行产品的最好时代。48 小时，三条赛道，一个可演示的版本。</p>
+<div class="flow">INPUT&nbsp;&nbsp;[ an idea ]<br>BUILD&nbsp;&nbsp;[ code + design ]<br>OUTPUT [ a working demo ]</div>
+<a class="btn" href="#tracks">[ EXPLORE ]</a></section>
+<section id="tracks"><p class="meta mono">Tracks / 03</p><h2>选择一个模块</h2>
+<div class="modules">
+<button onclick="show(this,'agent')">01 / AGENT<small>[ EXPLORE ]</small></button>
+<button onclick="show(this,'vision')">02 / VISION<small>[ EXPLORE ]</small></button>
+<button onclick="show(this,'tools')">03 / DEV TOOLS<small>[ EXPLORE ]</small></button></div>
+<div id="output">// 点击模块查看赛道说明<br>// 方括号在这里是容器和索引，不是装饰</div></section>
+<section><p class="meta mono">Proof / Numbers</p><h2>用数字说话</h2>
+<div class="stats"><div><b>48H</b><span>构建窗口</span></div><div><b>03</b><span>技术赛道</span></div><div><b>04</b><span>每队上限</span></div><div><b>01</b><span>现场 Demo</span></div></div>
+<p style="margin-top:20px">所有数字均为原型占位。正式发布时只写可验证的真实规模。</p></section>
+<section><p class="meta mono">Apply</p><h2>[ JOIN ]</h2><p>提交你正在做的东西，而不是一份简历。日期 / 地点 / 报名链接待真实信息确认。</p>
+<a class="btn" href="#" onclick="alert('占位：申请入口待接入');return false">[ APPLY ]</a></section>
+</main><script>const d={agent:'> AGENT\n构建能调用工具、完成多步任务的智能体。\n交付标准：现场跑通一个真实任务。',vision:'> VISION\n让机器看懂图像、视频与空间。\n交付标准：现场识别并给出可用结果。',tools:'> DEV TOOLS\n为开发者做一个更快的工具。\n交付标准：另一个开发者能当场上手。'};function show(b,k){document.querySelectorAll('.modules button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('output').innerText=d[k]}</script></body></html>

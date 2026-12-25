@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C · 社群活动型（Luma 方向拆解原型）</title><style>
+*{box-sizing:border-box;margin:0}body{background:#e9e7e1;color:#1c1c1e;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:430px;margin:auto;padding:18px 16px 40px}
+.cover{border-radius:20px;padding:28px 22px;min-height:300px;color:#fff;background:linear-gradient(150deg,#0a84ff,#0b3d91);display:flex;flex-direction:column;justify-content:flex-end}
+.cover .meta{font-size:12px;letter-spacing:.16em;opacity:.85}.cover h1{font-size:36px;line-height:1.15;margin-top:10px}
+.card{background:#fff;border-radius:18px;padding:20px;margin-top:14px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #eee}.row:last-child{border:0}
+.ico{width:38px;height:38px;border-radius:10px;background:#eef4ff;color:#0a84ff;display:grid;place-items:center;flex:none}
+.ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row b{display:block;font-size:15px}.row span{font-size:13.5px;color:#777}
+h2{font-size:19px;margin-bottom:10px}p{font-size:15px;line-height:1.75;color:#444}
+.avatars{display:flex;margin:12px 0}.avatars i{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-8px;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
+.avatars i:first-child{margin:0}
+details{border-top:1px solid #eee;padding:14px 0}summary{cursor:pointer;font-weight:600}details p{margin-top:8px}
+.rsvp{position:sticky;bottom:16px;margin-top:18px;background:#111;color:#fff;border:0;width:100%;padding:16px;border-radius:999px;font-size:16px;font-weight:650;cursor:pointer}
+.rsvp.done{background:#0a84ff}.note{text-align:center;font-size:12.5px;color:#888;margin-top:10px}
+</style></head><body><main>
+<div class="cover"><p class="meta">BUILD TOGETHER</p><h1>创造者聚会<br>48 小时黑客松</h1></div>
+<div class="card">
+<div class="row"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b>日期待定</b><span>48 小时 · 含 Demo Day</span></div></div>
+<div class="row"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div><b>地点待定</b><span>长沙 · 具体地址报名后通知</span></div></div>
+<div class="row"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.5 2.2 2.8 4.7"/></svg></div><div><b>主办方待定</b><span>开发者 / 设计师 / 探索者</span></div></div>
+</div>
+<div class="card"><h2>关于活动</h2><p>认识有趣的人，一起分享想法与作品。48 小时内组队、构建，并在最后一天现场演示。信息先讲清楚，报名只留一个按钮——这正是活动卡片型页面的转化逻辑。</p>
+<div class="avatars"><i style="background:#0a84ff">开</i><i style="background:#64d2ff">设</i><i style="background:#ff7844">探</i><i style="background:#8e8e93">+</i></div>
+<p style="font-size:13px;color:#888">头像为占位示意，正式版替换为真实参与者（需授权）。</p></div>
+<div class="card"><h2>议程</h2>
+<details open><summary>Day 1 · 组队与开工</summary><p>开场、想法路演、自由组队、开始构建。</p></details>
+<details><summary>Night · 深夜工作</summary><p>咖啡、夜宵与导师巡场。</p></details>
+<details><summary>Day 2 · Demo Day</summary><p>现场演示与作品展览。</p></details></div>
+<button class="rsvp" id="rsvp" onclick="join()">立即报名</button>
+<p class="note" id="note">原型模拟 · 正式版需接入报名表 / 小程序 / H5 后端</p>
+</main><script>function join(){const b=document.getElementById('rsvp');b.textContent='已报名 ✓ 记得加入日历';b.classList.add('done');document.getElementById('note').textContent='模拟反馈：正式版应发送确认、提醒与签到码。'}</script></body></html>

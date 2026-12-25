@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>黑客松视觉风格图板</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f5f5f5;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}h1{font-size:30px;margin:0 0 8px}header p{color:#aaa;line-height:1.7}
+.grid{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#1a1a1a;border:1px solid #2c2c2c;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;display:block;background:#222}
+.card .b{padding:16px}.tag{font-size:12px;letter-spacing:.14em;color:#0a84ff}.card h2{font-size:19px;margin:6px 0}.card p{color:#bbb;line-height:1.7;font-size:14.5px;margin:0}
+.sw{display:flex;gap:6px;margin-top:12px}.sw i{width:26px;height:14px;border-radius:4px;display:block}
+</style></head><body>
+<header><h1>黑客松 / 开发者社群视觉风格图板</h1><p>十种机制，一眼区分。图片为公开案例图，仅作学习参考，版权归原作者。配合《视觉风格发散地图》阅读。</p></header>
+<nav style="max-width:1100px;margin:auto;padding:0 20px 4px;display:flex;flex-wrap:wrap;gap:10px">
+<a href="./prototype-a.html" style="color:#0a84ff">原型 A · 宣言运动型</a>
+<a href="./prototype-b.html" style="color:#0a84ff">原型 B · 代码原生型</a>
+<a href="./prototype-c.html" style="color:#0a84ff">原型 C · 活动产品型</a>
+<a href="../../notes/hackathon-visual-atlas.html" style="color:#0a84ff">研究笔记</a>
+<a href="./docs/divergence-map.md" style="color:#0a84ff">发散地图</a>
+<a href="./docs/style-manual.md" style="color:#0a84ff">风格拆解手册</a>
+<a href="./docs/first-principles.md" style="color:#0a84ff">第一性原理拆解</a>
+<a href="./docs/case-deconstruction.md" style="color:#0a84ff">三案分别拆解</a></nav>
+<p style="max-width:1100px;margin:auto;padding:10px 20px 0;color:#888;font-size:13px;line-height:1.7">三个原型为占位活动内容，仅演示视觉语言，未部署报名功能。案例图片为公开来源外链，仅作学习参考，版权归原作者所有。</p><div class="grid" id="g"></div>
+<script>
+const D=[
+["01 宣言运动型","AdventureX","夜空星轨 + 巨大中文宣言 + 四角元数据。斜向光轨是速度，留白是宇宙。","https://img2.voc.com.cn/9/2025/07/01/2b447afa695404d1c05a74d5d7a4046cb7561ebf1751370825.jpg?pid=26808262",["#101116","#f6eee0","#ff7844","#c3e6ec"]],
+["02 代码原生型","OpenAI DevDay","方括号 + ASCII 字符长成品牌，甚至做成充气装置。符号是语法，不是装饰。","https://studiodumbar.com/media/pages/work/openai-devday-2025/9066e48d0e-1769077778/openai_devday_frog_static.png",["#111","#f5f5f5","#0a84ff","#a0a0a0"]],
+["03 活动产品型","Luma","封面卡 + 大标题 + 白色 RSVP 胶囊。结构固定，主题可变。","https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/y8/b76bed27-a957-4cc3-9876-ca8617fc7b0c.png",["#e9e7e1","#fff","#0a84ff","#1c1c1e"]],
+["04 吉祥物世界观型","TreeHacks","树吉祥物每年换世界，贴纸徽章扑克全系统。角色不变，皮肤年年新。","https://live.treehacks.com/_next/static/media/tree-mascot.faa7ca64.png",["#fff","#0a84ff","#111","#ffb340"]],
+["04 吉祥物世界观型","Cal Hacks · Ddoski","熊吉祥物带你滚动旅行，信息织进插画长卷。","https://hackberkeley.org/branding/coding-ddoski.svg",["#fff","#f5c542","#111","#0a84ff"]],
+["05 复古离线型","Junction 2024","Back Offline：原色、像素、旧设备媒介。粗糙和离线成为稀缺信号。","https://presudo.com/wp-content/uploads/2024/12/J24Thumbnail-550x550.png",["#111","#f5f5f5","#ff7844","#0a84ff"]],
+["06 贴纸街头型","Hack Club","恐龙 Orpheus 贴纸、拼贴、手写感。粗糙传递学生自组织的所有权。","https://cdn.hackclub.com/019d730d-d6ef-7ba2-995c-cc4438c537c1/Kn_AJQgGyGCB_62Tos0xT3d8qG-361C_1PSUFAZ8pXA",["#ec3750","#ff8c37","#338eda","#17171d"]],
+["07 城市巡回型","ETHGlobal Bangkok","伞形品牌 + 城市皮肤。骨架全球一致，每站一个文化母题。","https://decaffeth.com/images/blog/hackathon-guide/bangkok-stage.webp",["#111","#f5c542","#0a84ff","#fff"]],
+["08 编辑文学型","Claude","奶油纸面 + 衬线标题 + 陶土色。把 AI 做成一本文学杂志。","https://images.macrumors.com/article-new/2025/09/anthopic-claude.jpg",["#faf9f5","#141413","#cc785c","#efe9de"]],
+["09 生成材料型","Vercel Ship","铁磁流体做视觉母体，生成探索 + 实时渲染。看海报等于看 demo。","https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/4U1rWs4XZ9c4RD8SEcds71/f5ee6a706b783b5d0e937b6efb3c586a/moodboard-desktop-dark.png",["#000","#fff","#888","#333"]],
+["09 生成材料型","Figma Config","几何字形拼出 CONFIG，符号系统本身就是品牌。","https://www.underconsideration.com/brandnew/wp/wp-content/uploads/2024/07/config_2024_new.png",["#111","#f5f5f5","#0a84ff","#ffb340"]],
+["10 硬件工业型","Nothing","点阵、透明、说明书排版。参数变成装饰，黑白灰加一个信号色。","https://mobiili.fi/wp-content/uploads/2026/03/nothing_phone_4a_pro_hero-1200x675.jpg",["#000","#fff","#e5e7eb","#d71921"]]
+];
+const grid=document.getElementById('g');
+D.forEach(d=>{
+  const card=document.createElement('article');card.className='card';
+  const img=document.createElement('img');img.setAttribute('src',d[3]);img.alt=d[1];img.loading='lazy';card.appendChild(img);
+  const b=document.createElement('div');b.className='b';
+  b.innerHTML='<div class="tag"></div><h2></h2><p></p><div class="sw">'+d[4].map(c=>'<i style="background:'+c+'"></i>').join('')+'</div>';
+  b.querySelector('.tag').textContent=d[0];b.querySelector('h2').textContent=d[1];b.querySelector('p').textContent=d[2];
+  card.appendChild(b);grid.appendChild(card);
+});
+</script></body></html>

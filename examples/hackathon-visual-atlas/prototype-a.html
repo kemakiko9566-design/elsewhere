@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A · 文化宣言型（AdventureX 方向拆解原型）</title><style>
+*{box-sizing:border-box;margin:0}body{background:#101116;color:#f6eee0;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:430px;margin:auto;overflow:hidden}section{min-height:100svh;padding:28px 22px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.meta{font:12px ui-monospace,monospace;letter-spacing:.18em;color:#c3e6ec;text-transform:uppercase}
+h1{font-size:58px;line-height:1.05;font-weight:900;letter-spacing:-.02em}h2{font-size:40px;line-height:1.15;margin:16px 0}
+p{font-size:16px;line-height:1.8;color:#d8d2c4}.accent{color:#ff7844}
+.trails{position:absolute;inset:0;pointer-events:none;background:
+linear-gradient(115deg,transparent 55%,rgba(255,120,68,.85) 55.2%,transparent 56%),
+linear-gradient(115deg,transparent 68%,rgba(195,230,236,.7) 68.2%,transparent 69%),
+linear-gradient(115deg,transparent 38%,rgba(246,238,224,.5) 38.2%,transparent 39%)}
+.corner{position:absolute;font:11px ui-monospace,monospace;letter-spacing:.15em;color:#aaa}
+.tl{top:22px;left:22px}.tr{top:22px;right:22px}.bl{bottom:22px;left:22px}.br{bottom:22px;right:22px}
+.btn{display:inline-block;margin-top:28px;background:#f6eee0;color:#101116;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none}
+.identity{display:grid;gap:12px;margin-top:24px}.identity button{background:transparent;border:1px solid #444;color:#f6eee0;padding:18px;text-align:left;font-size:17px;cursor:pointer}
+.identity button.on{border-color:#ff7844;color:#ff7844}
+.num{display:flex;gap:28px;margin-top:30px}.num b{font-size:34px;display:block}.num span{font-size:12px;color:#999}
+details{border-top:1px solid #333;padding:18px 0}summary{font-size:18px;cursor:pointer}details p{margin-top:10px}
+</style></head><body><main>
+<section><div class="trails"></div><span class="corner tl">BUILD NIGHT</span><span class="corner tr">EST. 2026</span>
+<p class="meta">A hackathon for restless creators</p><h1>创造<br>不需要<br><span class="accent">许可。</span></h1>
+<p style="margin-top:22px">我们邀请每一个尚未停止想象的人，用 48 小时把收藏夹里的想法，做成一个真的东西。</p>
+<a class="btn" href="#join">加入创造 →</a><span class="corner bl">CHANGSHA</span><span class="corner br">48H / DEMO DAY</span></section>
+<section><p class="meta">Who are you</p><h2>找到你的同类</h2><p>先选身份，再谈赛道。这是文化宣言型招募的筛选方式。</p>
+<div class="identity"><button onclick="pick(this)">01 / 开发者 — 我想把系统跑起来</button><button onclick="pick(this)">02 / 设计师 — 我想让它被人爱上</button><button onclick="pick(this)">03 / 探索者 — 我有一个还没被证明的想法</button></div>
+<p id="picked" style="margin-top:18px"></p>
+<div class="num"><div><b>48H</b><span>连续创造</span></div><div><b>4</b><span>每队上限</span></div><div><b>1</b><span>最终 Demo</span></div></div></section>
+<section><p class="meta">Schedule</p><h2>两天一夜</h2>
+<details open><summary>Day 1 — 组队与开工</summary><p>开场宣言、想法路演、自由组队、导师巡场。</p></details>
+<details><summary>Night — 深夜工作</summary><p>咖啡、夜宵、音乐，和一群不打算睡的人。</p></details>
+<details><summary>Day 2 — Demo Day</summary><p>现场演示、评委提问、作品展览。</p></details></section>
+<section id="join"><p class="meta">Join us</p><h2>别再收藏想法。<br>把它做出来。</h2><p>日期 / 地点 / 报名链接均为占位，待真实活动信息确认后替换。</p><a class="btn" href="#" onclick="alert('占位：报名入口待接入');return false">申请加入 →</a></section>
+</main><script>function pick(b){document.querySelectorAll('.identity button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('picked').textContent='已选择：'+b.textContent.split('—')[0].trim()+'。这就是你的入场身份。'}</script></body></html>
