@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="公众号板块调研：AdventureX、OpenAI DevDay、Luma 分别拆解，不融合；含创作意图、结构、视觉、为什么有效、借鉴与避坑、对照表与公众号承接方式。">
+    <meta name="description" content="公众号板块调研：AdventureX、OpenAI DevDay、Luma 分别拆解，不融合；含创作意图、结构、视觉、为什么有效、借鉴与避坑、对照表、公众号承接方式与技术实现方案（硬约束、可用能力、关键坑、三条路线与推荐组合）。">
     <title>公众号黑客松推文：AdventureX / OpenAI / Luma 分别拆解 · Elsewhere</title>
     <link rel="stylesheet" href="../assets/site.css">
     <style>
@@ -155,10 +155,54 @@
       </ul>
       <p>SVG 互动不是完整 H5，不能替代报名系统。案例页三版样例即按长图切片式排版：宣言标题 → 身份 → 数字墙 → 信息 → 报名入口，手机阅读宽度。</p>
 
-      <h2>六、补充资料库</h2>
+      <h2>六、技术实现方案</h2>
+      <p>公众号正文不是网页，是一套被微信过滤器重写过的 HTML。先摸清硬约束，再谈视觉；三条实现路线分别对应前面三者，不融合。</p>
+
+      <h3>硬约束（先认清，再设计）</h3>
+      <ul>
+        <li><strong>无 JavaScript</strong>：<code>&lt;script&gt;</code> 与一切事件属性被剥离，正文里不存在可编程逻辑，互动只能靠 SVG 声明式动画。</li>
+        <li><strong>无样式表</strong>：<code>&lt;style&gt;</code> 标签被删，<code>class</code> / <code>id</code> 属性被删，样式只能逐元素写行内 <code>style</code>，没有复用、没有选择器。</li>
+        <li><strong>CSS 属性过滤</strong>：<code>position</code>（fixed / absolute 定位）、<code>@media</code> 媒体查询、<code>@keyframes</code> 关键帧动画会被过滤或失效；布局只能靠文档流、flex 与 margin 堆。</li>
+        <li><strong>外链图片被过滤</strong>：正文图片必须先上传到公众号素材库、走微信图床链接，外站图床与自有 CDN 直链会被替换或屏蔽。</li>
+        <li><strong>图片规格</strong>：正文图单张 &lt;1MB、宽 ≤1080px；GIF ≤300 帧、≤10MB；单图总像素 ≤600 万，超限会被压缩或拒绝上传。</li>
+      </ul>
+
+      <h3>可用能力（约束内的武器）</h3>
+      <ul>
+        <li><strong>行内 style</strong>：颜色、字号、行高、间距、边框、圆角、背景、flex 布局、transform 静态变换都可用，是正文排版的主力。</li>
+        <li><strong>SVG SMIL 动画</strong>：<code>&lt;animate&gt;</code> / <code>&lt;animateTransform&gt;</code> 可做自动轮播、位移、缩放、透明度变化；<code>begin="click"</code> 可做点击触发展开、切换、弹窗。</li>
+        <li><strong>横向滚动 + scroll-snap</strong>：容器 <code>overflow-x:auto</code> 配 <code>scroll-snap-type</code>，实现左右滑动卡片组，是正文内最接近 App 的浏览方式。</li>
+        <li><strong>vw / vh 适配</strong>：用视口单位定宽高与字号，跨机型等比缩放；长图切片按 1080px 宽出图、逐片无缝拼接。</li>
+      </ul>
+
+      <h3>关键坑（踩过才知道）</h3>
+      <ul>
+        <li><strong>单个 SVG 元素只能响应一次点击</strong>：同一元素第二次点击不再触发。需要多次切换时，把每一步拆成独立 SVG 元素轮流显隐，不要在一个元素上做开关逻辑。</li>
+        <li><strong>opacity:0 的层会拦截点击</strong>：透明覆盖层照样吃掉触摸事件，盖在按钮或链接上会让下层点不动；隐藏层要同时移出可点区域或缩小到 0 尺寸。</li>
+        <li><strong>SVG 内嵌图片须用素材库链接</strong>：<code>&lt;image&gt;</code> 引用的图同样要先传素材库换微信图床地址，外链在 SVG 里一样被过滤。</li>
+      </ul>
+
+      <h3>三条实现路线与风格映射</h3>
+      <table>
+        <tr><th>路线</th><th>做法</th><th>对应风格</th><th>为什么合</th></tr>
+        <tr><td>长图切片</td><td>整版视觉在设计工具里出图，按 1080px 宽切成多片、正文无缝拼接；文字即像素，所见即所得</td><td>AdventureX 宣言型</td><td>宣言标题、星轨、巨大中文要的是海报级控制力，HTML 排不出来；代价是不可选中、不可改字、加载慢</td></tr>
+        <tr><td>内联 HTML + 多独立 SVG 点击</td><td>正文用行内 style 排模块，赛道 / 章节各做一个独立 SVG 点击展开或切换，绕开单元素一次点击限制</td><td>OpenAI 模块型</td><td>方括号章节、等宽字体、模块化信息天然是文档流排版，点击展开像程序索引，克制且可维护</td></tr>
+        <tr><td>卡片骨架 + 跳转承接</td><td>正文只放封面卡、时间地点、单一行动按钮，报名与动态功能跳「阅读原文」/ 二维码到 H5 或小程序</td><td>Luma 报名型</td><td>正文内做不了 RSVP、日历、提醒；把摩擦压到一次跳转，骨架稳定、转化路径最短</td></tr>
+      </table>
+
+      <h3>推荐组合（三段分工，不融合）</h3>
+      <blockquote><strong>头图宣言长图 + 正文内联排版 + 文末跳转报名</strong></blockquote>
+      <ul>
+        <li><strong>头图段（AdventureX 路线）</strong>：第一屏用长图切片做宣言主视觉，先完成身份召唤与情绪筛选。</li>
+        <li><strong>正文段（OpenAI 路线）</strong>：赛道、规则、数字墙用内联 HTML 模块排版，独立 SVG 点击展开细节，信息可改、加载快。</li>
+        <li><strong>文末段（Luma 路线）</strong>：活动卡 + 单一报名按钮，阅读原文 / 二维码跳 H5 完成 RSVP、日历与提醒。</li>
+      </ul>
+      <p>三段各用一条路线、各自独立成立，不把三种视觉语言搅在一起；读者路径是情绪 → 信息 → 行动，与三者公式一一对应。</p>
+
+      <h2>七、补充资料库</h2>
       <p>只作为扩展参考，不与上面三者混合：Cerebral Valley（筛选 + 实验室资源 + Demo + 投资人连接）、AI Tinkerers（curated community、5 分钟 live demo、反对纯 PPT）、ETHGlobal（标准化活动系统、赞助赛道、城市巡回）、Hack Club（青少年 maker 社群、playful 贴纸化视觉）。</p>
 
-      <h2>七、下一步拍板问题</h2>
+      <h2>八、下一步拍板问题</h2>
       <ul>
         <li>推文主要是招募参赛者，还是宣传社群品牌？</li>
         <li>目标人群是学生、独立开发者、设计师，还是企业客户？</li>
@@ -174,6 +218,7 @@
         <li>OpenAI DevDay 2025 官方页：openai.com/devday/2025；设计系统说明：oneclub.org、dandad.org 案例页。</li>
         <li>Luma 帮助中心：help.luma.com；平台分析：stack.liuhuo.org、saastracker.org。</li>
         <li>公众号 SVG 承接：xmyeditor.com、135editor、blog.csdn.net 相关教程。</li>
+        <li>公众号 HTML/CSS 支持与过滤规则：<a href="https://www.cnblogs.com/haqiao/p/13438686.html">cnblogs.com/haqiao/p/13438686</a>；<a href="https://developer.cloud.tencent.com/article/2739502">腾讯云开发者社区 article/2739502</a>；<a href="https://www.axtonliu.ai/newsletters/ai-2/posts/wechat-article-html-css-support">axtonliu.ai 公众号 HTML/CSS 支持说明</a>。</li>
       </ul>
 
       <div class="links"><a href="../examples/wechat-hackathon-styles/">运行三版推文样例</a><a href="../#notes">返回学习笔记</a></div>
