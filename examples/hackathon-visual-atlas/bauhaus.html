@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>包豪斯海报视觉图板</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f5f5f5;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}h1{font-size:30px;margin:0 0 8px}header p{color:#aaa;line-height:1.7}
+nav{max-width:1100px;margin:auto;padding:0 20px 4px;display:flex;flex-wrap:wrap;gap:10px}nav a{color:#0a84ff}
+.grid{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#1a1a1a;border:1px solid #2c2c2c;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;display:block;background:#222}
+.card .b{padding:16px}.tag{font-size:12px;letter-spacing:.14em;color:#0a84ff}.card h2{font-size:19px;margin:6px 0}.card p{color:#bbb;line-height:1.7;font-size:14.5px;margin:0}
+.sw{display:flex;gap:6px;margin-top:12px}.sw i{width:26px;height:14px;border-radius:4px;display:block}
+</style></head><body>
+<header><h1>包豪斯海报图板：本体 7 种 + 后代 1 种</h1><p>从教堂到工厂再到社会。图片为公开来源外链（博物馆藏品、复刻与第三方配图已在文档逐件标注），仅作学习参考；未核实为公有领域的原作不标公有领域，版权归权利方。配合《包豪斯海报设计：脉络与风格分类》阅读。</p></header>
+<nav><a href="./stage.html">十种机制图板</a><a href="./companies.html">顶尖公司图板</a><a href="./docs/bauhaus-posters.md">包豪斯拆解文档</a><a href="../../notes/hackathon-visual-atlas.html">研究笔记</a></nav>
+<div class="grid" id="g"></div>
+<script>
+const D=[["1 木刻宣言型 · 1919-23", "Feininger《大教堂》1919", "中世纪工坊幻想：木刻教堂当校徽，先用手作共同体疗伤。", "https://www.thetype.com/wp-content/uploads/2017/12/06-gropius-cathedral-p-copy-l.jpg", ["#111111", "#ede4d3", "#8a7a5c", "#3a3a3a"]], ["2 展览动员型 · 1923", "Joost Schmidt 展览海报", "对角十字圆与方，向议会和火车站证明：我们能为工业生产形式。", "https://www.moma.org/media/W1siZiIsIjQwMDc5NCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=5347f1af29d522c0", ["#c1272d", "#141414", "#e8dcc0", "#f7f3ea"]], ["2 展览动员型 · 1923", "Bayer 紧急货币 Notgeld", "恶性通胀下设计必须便宜快速：橙黑两色+大数字。", "https://shop.craftcraft.net/cdn/shop/files/hb-notgeld-26-a.jpg?v=1785926702&width=1920", ["#e86a17", "#141414", "#f7f3ea", "#c1272d"]], ["3 新排版工坊型 · 1926", "Bayer《Kandinsky 60岁》", "黄底黑字红条微倾斜：信息按重要性排队，倾斜给秩序加速度。", "http://bauhaus-shop.de/cdn/shop/files/poster-bayer-kandsinky.jpg?v=1723218342", ["#e8a812", "#111111", "#c8102e", "#f7f3ea"]], ["3 新排版工坊型 · 1925", "Bayer Universal 字母", "纯小写、圆弧加直线：字体被当工业零件重新设计，信息民主化。", "https://framemark.vam.ac.uk/collections/2006AM9802/full/!600,/0/default.jpg", ["#111111", "#f7f3ea", "#c8102e", "#8a8a8a"]], ["4 Typofoto 型 · 1924", "Moholy-Nagy《Pneumatik》", "照片不是插图是结构：机器之眼负责证明，字负责宣告。", "https://mdpi-res.com/heritage/heritage-08-00329/article_deploy/html/images/heritage-08-00329-g009-550.jpg?1755166464", ["#111111", "#f7f3ea", "#c1272d", "#5a5a5a"]], ["5 形色理论型 · 1923", "Kandinsky 展览明信片", "抽象构成加展览文字：小尺寸纪念品也是传播媒介。", "https://www.insidehook.com/wp-content/uploads/2021/11/bauhaus2.jpg?w=2400&#038;resize=2400%2C1600", ["#e8a812", "#c1272d", "#1d4e9e", "#f7f3ea"]], ["5 形色理论型 · 1923", "Kandinsky 形色问卷", "黄三角红方蓝圆源头是一张课堂问卷，是教学主张不是科学定律。", "https://exlibris.azureedge.net/screenshots/9783/7913/8209/8/9783791382098_innenansicht_01.jpg", ["#e8a812", "#c1272d", "#1d4e9e", "#ede4d3"]], ["6 舞台人体型 · 1924", "Schlemmer 三合一芭蕾海报", "人体被服装改造成几何体：形式系统最终要落回身体。", "https://storage.ghost.io/c/51/f8/51f871d8-b6be-4a73-b958-0ca4fff0110a/content/images/hyperallergic-newspack-s3-amazonaws-com/uploads/2016/12/oskar-schlemmer-lhomme-qui-danse-9.jpg", ["#111111", "#f7f3ea", "#e8a812", "#c1272d"]], ["8* 瑞士后代 · 1955", "Müller-Brockmann《Beethoven》", "同心弧线即音乐节奏：包豪斯方法被制度化，非本体。", "https://nakka-art.jp/wp10/wp-content/uploads/2024/09/SIB_1955.jpg", ["#111111", "#f7f3ea", "#8a8a8a", "#0a84ff"]]];
+const g=document.getElementById('g');
+D.forEach(function(d){
+  const card=document.createElement('article');card.className='card';
+  const img=document.createElement('img');img.src=d[3];img.alt=d[1];img.loading='lazy';card.appendChild(img);
+  const b=document.createElement('div');b.className='b';
+  const tag=document.createElement('div');tag.className='tag';tag.textContent=d[0];b.appendChild(tag);
+  const h=document.createElement('h2');h.textContent=d[1];b.appendChild(h);
+  const p=document.createElement('p');p.textContent=d[2];b.appendChild(p);
+  const sw=document.createElement('div');sw.className='sw';
+  d[4].forEach(function(c){const i=document.createElement('i');i.style.background=c;sw.appendChild(i);});
+  b.appendChild(sw);card.appendChild(b);g.appendChild(card);
+});
+</script></body></html>
