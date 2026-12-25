@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>现代海报视觉图板</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f5f5f5;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}h1{font-size:30px;margin:0 0 8px}header p{color:#aaa;line-height:1.7}
+nav{max-width:1100px;margin:auto;padding:0 20px 4px;display:flex;flex-wrap:wrap;gap:10px}nav a{color:#0a84ff}
+.grid{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#1a1a1a;border:1px solid #2c2c2c;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;display:block;background:#222}
+.card .b{padding:16px}.tag{font-size:12px;letter-spacing:.14em;color:#0a84ff}.card h2{font-size:19px;margin:6px 0}.card p{color:#bbb;line-height:1.7;font-size:14.5px;margin:0}
+.sw{display:flex;gap:6px;margin-top:12px}.sw i{width:26px;height:14px;border-radius:4px;display:block}
+.src{font-size:12px;color:#777;margin-top:8px}
+</style></head><body>
+<header><h1>现代海报图板：1945→今天 12 种机制</h1><p>谁有资格说话：机构、企业、国家、作者、亚文化、杂志、算法。图片为公开来源外链，逐件标注来源性质，仅作学习参考，版权归权利方。配合《现代海报设计：风格谱系》阅读，承接包豪斯篇。</p></header>
+<nav><a href="./stage.html">十种机制图板</a><a href="./companies.html">顶尖公司图板</a><a href="./bauhaus.html">包豪斯海报图板</a><a href="./docs/modern-posters.md">现代海报拆解文档</a><a href="../../notes/hackathon-visual-atlas.html">研究笔记</a></nav>
+<div class="grid" id="g"></div>
+<script>
+const D=[
+["1 瑞士国际主义 · 1955","Müller-Brockmann《Beethoven》","同心弧线即音乐节奏：网格是机构的操作系统。","https://nakka-art.jp/wp10/wp-content/uploads/2024/09/SIB_1955.jpg",["#111111","#f4f1ea","#da291c","#8a8d8f"],"大阪中之岛美术馆"],
+["1 瑞士国际主义 · 1959","Hofmann《Giselle》","黑底竖排大字+动态模糊舞者：巴塞尔的知觉训练。","https://d1hhug17qm51in.cloudfront.net/www-media/2026/08/19233337/2014.669_01_H02-web.jpg",["#111111","#f4f1ea","#8a8d8f","#da291c"],"SFMOMA 藏品"],
+["2 美国企业现代主义 · 1981","Rand IBM 谜语海报","眼+蜂+M：符号三秒讲完，可注册为资产（期外延续样本）。","https://d1hhug17qm51in.cloudfront.net/www-media/2026/08/18015159/AD15.057_01_H02-web.jpg",["#111111","#0f62fe","#f5f5f5","#8a8d8f"],"SFMOMA 藏品"],
+["2 美国企业现代主义 · 1959","Bass《Anatomy of a Murder》","肢解人体剪影嵌标题：剪纸单形隐喻。","https://lthumb.lisimg.com/617/780617.jpg?width=740&sharpen=true&aspect_ratio=1:1&crop_gravity=north",["#f2b705","#111111","#d93a1e","#f5f5f5"],"第三方榜单（来源弱）"],
+["3 波兰学派 · 1964","Lenica《Wozzeck》","尖叫的头在同心波纹里：隐喻是审查下的安全通道。","https://api.culture.pl/sites/default/files/styles/cover_medium/public/images/imported/design/wydarzenia/2015/04_kwiecien_2015/jan-lenica_wozzeck.jpg?itok=00WmXyGH",["#c1271b","#e86a17","#f2a65a","#111111"],"Culture.pl 官方文化机构"],
+["3 波兰学派 · 1976","Świerzy Jazz Jamboree","破损小号与香槟泡沫：颜料块面远看成形。","https://images.squarespace-cdn.com/content/v1/5bd8e569506fbe6dc72c84b9/1686064115309-E5YXBMBDB36452F0OQXO/IMG_6180%2B2.jpg?format=2500w",["#111111","#e8dcc0","#c1271b","#8a8d8f"],"第三方海报商店"],
+["4 日本·国家系统 · 1964","龟仓雄策 东京奥运","红日+金环中轴：向不懂日语的世界证明现代化。","https://img.olympics.com/images/image/private//f_auto/primary/tkjvidfonpcon0wgkc9s",["#bc002d","#c9a227","#ffffff","#111111"],"奥林匹克官方图床"],
+["4 日本·传统转译 · 1981","田中一光《日本舞踊》","几何色块拼白脸：传统形式化是显影不是西化。","https://creativehalloffame.org/wp-content/uploads/2024/03/Ikko_Tanaka-03-722x1024.jpeg",["#efe6d8","#111111","#d93a1e","#f2b8c6"],"ADC 名人堂"],
+["4 日本·视觉机智 · 1975","福田繁雄《VICTORY》","炮与炮弹双关：观众自己完成反战论证。","https://www.iteso.mx/documents/952415/1767209/120CARTELES-2_P%C3%A1gina_065.jpg/ee42fbc4-cd82-09b3-2b29-c165e70c56a7?version=1.0&t=1685133930822",["#f5c400","#111111","#ffffff","#d93a1e"],"ITESO 大学域名"],
+["4 日本·反叛拼贴 · 1965","横尾忠则 29岁自画像","放射纹+富士山拼贴：故意俗艳，与官方现代主义划界。","https://cdn.prod.tabdev.net/asset_files/transferred/images.ctfassets.net/j05yk38inose/2fFyG7G2GRiT0KscOZ63kc/d63e60f82337f6a658daefed51a2dd8d/1M_Tadanori-Yokoo_1965.jpg?q=70&fm=webp",["#d92323","#1b4f9c","#f2b8c6","#111111"],"Tokyo Art Beat"],
+["5 Push Pin · 1966/67","Glaser《Bob Dylan》","彩色旋涡头发：插画即论点，作者有声音。","https://photos.airmail.news/y2obyjrp17ifr38zs6fp63cs7728-850f2f6164e28e08d57e502a78f074cb.png",["#111111","#e86a17","#d93a1e","#1b4f9c"],"杂志专题配图"],
+["5 Push Pin · 1968","Chwast《End Bad Breath》","战争写成口臭：政治判断包装成一眼懂的笑话。","https://eyeondesign.aiga.org/wp-content/uploads/2015/07/Chwast_poster_005-1120x1600-717x1024.jpg",["#2e7d32","#1b4f9c","#d93a1e","#f5f5f5"],"AIGA Eye on Design"],
+["6 迷幻反文化 · 1966","Wes Wilson Fillmore","液体字母填满轮廓：难读即身份，解码即入教。","https://archive.org/download/filmore-wilson-66/image%20%286%29.jpg",["#e86a17","#c1271b","#f5c400","#111111"],"Internet Archive 上传"],
+["6 迷幻反文化 · 1968","Griffin《Flying Eyeball》","带翼眼球：海报先是体验，后是信息。","https://images2.bonhams.com/image?src=Images%2Flive%2F2008-02%2F28%2F7587835-89-1.jpg&width=580",["#d93a1e","#f5c400","#111111","#1b4f9c"],"Bonhams 拍卖行校样"],
+["7 朋克 DIY · 1977","Reid《God Save the Queen》","剪贴字遮住女王眼嘴：劫持官方图像。","https://cdn.rrauction.com/auction/636/3456100_1.jpg",["#111111","#d93a1e","#1b4f9c","#f5f5f5"],"拍卖行实物图"],
+["7 朋克 DIY · 1983","Pettibon Black Flag","黑白墨线+黑色幽默：复印机夺回出版权。","https://www.moma.org/media/W1siZiIsIjMzNzM1MCJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=376806a33ab60d83",["#111111","#f5f5f5","#8a8d8f","#d93a1e"],"MoMA 藏品"],
+["8 新浪潮 · 1989","McCoy Cranbrook 海报","see/read 对立词+虚线图：排版变成可探索的场。","https://cranbrookartmuseum.org/wp-content/uploads/2016/02/CAM2008_97.jpg",["#f2b8c6","#1b4f9c","#111111","#f5f5f5"],"Cranbrook 美术馆"],
+["8 新浪潮 · 1992","Carson《Ray Gun》创刊号","不要把可读性误认为沟通：摩擦本身是内容。","https://bookstore.thisisdisplay.org/cdn/shop/files/raygun-nov92-8.jpg?v=1744835517&width=1680",["#111111","#8a8d8f","#d93a1e","#f5f5f5"],"设计书店商品图"],
+["9 孟菲斯 · 1981","Memphis Milano 海报","家具拍成平面图腾：装饰本身是功能。","https://gucki.it/wp-content/uploads/2020/06/Poster_Memphis-Milano_1981-1-1.jpg",["#2e7d32","#f2b8c6","#f5c400","#111111"],"设计媒体专题"],
+["9 孟菲斯 · 1978/81","Mendini《Proust》椅","巴洛克椅全表面点彩：古典形体与绘画表面互嘲。","https://images1.bonhams.com/image?src=Images%2Flive%2F2017-03%2F02%2F94614573-1-4.jpg&width=580",["#d93a1e","#1b4f9c","#f5c400","#2e7d32"],"Bonhams 拍卖行"],
+["10 Rave flyer · 1990s","Designers Republic《Blech》","假企业+吉祥物+占领色：暗号筛选自己人。","https://frgtwn.com/wp-content/uploads/2022/05/s-l1600-3-600x800.jpg",["#e86a17","#7ac74f","#111111","#f5f5f5"],"二手售卖站"],
+["10 俱乐部编号 · 1993","Haçienda 十一周年","积木数字 11：俱乐部视觉变成收藏编号。","https://goauctionomega.bidpath.cloud/stock/11442-0-medium.jpg?v=63761955349690",["#1b4f9c","#2e9e8b","#f5f5f5","#111111"],"拍卖行图录"],
+["11 荷兰概念 · 2007","Jetset Jean Prouvé 海报","巨字被圆孔打穿：海报从通知变成论点。","https://www.jetset.nl/images//2007/experimental_jetset_prouve_silver2.jpg",["#c0c0c0","#111111","#d93a1e","#f5f5f5"],"工作室官网"],
+["11 荷兰概念 · 近作","Karel Martens 变体墙","同版式多色变体：印刷工艺本身出镜。","https://enter-enter.nl/wp-content/uploads/2025/08/KMWALLPAPER_06-960x720.jpg",["#d93a1e","#1b4f9c","#f5c400","#111111"],"展览空间官网"],
+["12a 新瑞士 · 2010s","Studio Feixen Südpol","网格+riso 错位：纸的痕迹是品味证据。","https://dspncdn.com/a1/media/692x/5d/d7/0d/5dd70d454b142ad5fc74da5a27d3668d.jpg",["#111111","#d93a1e","#f4f1ea","#8a8d8f"],"聚合站（仅视觉参考）"],
+["12b 生成式 · 当代","onformative 数据可视化","规则生成，单张是系统采样帧。","https://backend.onformative.com/assets/work/skype_datavisualization_08.jpg",["#111111","#0a84ff","#f5f5f5","#8a8d8f"],"工作室官网"],
+["12c 酸性图形 · 2019","Jonathan Castro 液态金属","充气铬字：rave 经渲染引擎复活，失效也最快。","https://eyeondesign.aiga.org/wp-content/uploads/2019/09/jonathan-castro-mannequin-records.jpg",["#111111","#c0c0c0","#7ac74f","#d93a1e"],"AIGA 官方媒体"],
+["12d 中文汉字 · 1996","韩家英《沟通》","打火机意象：汉字与观念同体。","https://images.fastcompany.com/image/upload/f_auto,q_auto,c_fit,w_1024,h_1024/wp-cms/uploads/2020/02/10-poster-house-exhibit.webp",["#111111","#d93a1e","#f4f1ea","#e86a17"],"Fast Company 报道"],
+["12d 韩国谚文 · 2009","Sulki & Min《Cabbage Thoughts》","谚文大字即图：方块字自带图形密度。","https://www.sulki-min.com/wp/wp-content/uploads/2013/02/Cabbage_Thoughts_leaflet-1.gif",["#2e7d32","#f4f1ea","#111111","#8a8d8f"],"工作室官网"]
+];
+const g=document.getElementById('g');
+D.forEach(d=>{
+ const a=document.createElement('article');a.className='card';
+ const img=document.createElement('img');img.alt=d[1];img.loading='lazy';img.src=d[3];a.appendChild(img);
+ const b=document.createElement('div');b.className='b';
+ const t=document.createElement('div');t.className='tag';t.textContent=d[0];b.appendChild(t);
+ const h=document.createElement('h2');h.textContent=d[1];b.appendChild(h);
+ const p=document.createElement('p');p.textContent=d[2];b.appendChild(p);
+ const sw=document.createElement('div');sw.className='sw';
+ d[4].forEach(c=>{const i=document.createElement('i');i.style.background=c;sw.appendChild(i);});
+ b.appendChild(sw);
+ const s=document.createElement('div');s.className='src';s.textContent='来源：'+d[5]+' · 仅学习参考';b.appendChild(s);
+ a.appendChild(b);g.appendChild(a);
+});
+</script></body></html>
