@@ -11,19 +11,45 @@
     <header class="site-header wrap">
       <a class="wordmark" href="./">Elsewhere</a>
       <nav aria-label="站内导航">
-        <a href="#examples">交互案例</a>
-        <a href="#notes">学习笔记</a>
+        <a href="#interactive">交互实验</a>
+        <a href="#design">设计规范</a>
+        <a href="#wechat">公众号</a>
+        <a href="#research">研究</a>
         <a href="https://github.com/kemakiko9566-design/elsewhere">GitHub</a>
       </nav>
     </header>
     <main class="wrap">
       <section class="intro" aria-labelledby="site-title">
         <h1 id="site-title">网页开发笔记</h1>
-        <p>从正在学习的语言和工具出发，做可运行的网页实验，记录原理，附上源码。</p>
+        <p>按板块整理：交互实验、设计规范、公众号、研究。每个案例可直接运行，笔记挂回对应案例卡，附上源码。</p>
       </section>
 
-      <section class="section" id="examples" aria-labelledby="examples-heading">
-        <h2 id="examples-heading">交互案例</h2>
+      <section class="section" id="interactive" aria-labelledby="interactive-heading">
+        <span id="examples"></span>
+        <h2 id="interactive-heading">交互实验</h2>
+        <article class="showcase">
+          <a class="demo-art water-demo" href="./examples/ambient-water-drop/" aria-label="运行 Ambient 液滴停靠">
+            <svg viewBox="0 0 360 220" aria-hidden="true">
+              <path d="M0 22H360" stroke="#92929c" stroke-width="1"/>
+              <rect x="130" y="22" width="100" height="26" rx="13" fill="#0e0e11"/>
+              <g fill="#b9a1e2"><rect x="142" y="31" width="2" height="8" rx="1"/><rect x="147" y="27" width="2" height="16" rx="1"/><rect x="152" y="30" width="2" height="10" rx="1"/></g>
+              <text x="164" y="38" fill="#e7e5ef" font-size="9">Ambient</text>
+              <path d="M166 93Q180 80 194 93Q206 103 198 115Q180 140 162 115Q154 103 166 93Z" fill="#0e0e11"/>
+              <path d="M135 169Q158 176 180 172Q202 176 225 169" fill="none" stroke="#b9a1e2" stroke-opacity=".55"/>
+              <rect x="165" y="166" width="30" height="2" rx="1" fill="#aaa3b6"/>
+              <text x="180" y="204" text-anchor="middle" fill="#bcb8c8" font-size="10">磁吸 · 液滴 · 涟漪</text>
+            </svg>
+          </a>
+          <div class="demo-copy">
+            <p class="stack">交互实验 · JavaScript · SVG Gooey · Spring</p>
+            <h3>Ambient 液滴停靠</h3>
+            <p>把灵动岛拖进顶部边缘：两侧收窄成水滴，融入边栏，再用一圈轻微涟漪带出隐藏横线。</p>
+            <div class="links">
+              <a class="primary" href="./examples/ambient-water-drop/">运行案例</a>
+              <a href="./notes/ambient-water-drop.html">阅读原理</a>
+            </div>
+          </div>
+        </article>
         <article class="showcase">
           <a class="demo-art" href="./examples/voice-reactive/" aria-label="运行语音响应背景">
             <span class="orb orb-left" aria-hidden="true"></span>
@@ -46,7 +72,7 @@
             </span>
           </a>
           <div class="demo-copy">
-            <p class="stack">JavaScript · Web Audio · Shader Park</p>
+            <p class="stack">交互实验 · JavaScript · Web Audio · Shader Park</p>
             <h3>语音响应背景</h3>
             <p>对着麦克风说话，让毛玻璃后面的两个紫色球体随声音在原地缩放。</p>
             <div class="links">
@@ -55,29 +81,11 @@
             </div>
           </div>
         </article>
-        <article class="showcase">
-          <a class="demo-art water-demo" href="./examples/ambient-water-drop/" aria-label="运行 Ambient 液滴停靠">
-            <svg viewBox="0 0 360 220" aria-hidden="true">
-              <path d="M0 22H360" stroke="#92929c" stroke-width="1"/>
-              <rect x="130" y="22" width="100" height="26" rx="13" fill="#0e0e11"/>
-              <g fill="#b9a1e2"><rect x="142" y="31" width="2" height="8" rx="1"/><rect x="147" y="27" width="2" height="16" rx="1"/><rect x="152" y="30" width="2" height="10" rx="1"/></g>
-              <text x="164" y="38" fill="#e7e5ef" font-size="9">Ambient</text>
-              <path d="M166 93Q180 80 194 93Q206 103 198 115Q180 140 162 115Q154 103 166 93Z" fill="#0e0e11"/>
-              <path d="M135 169Q158 176 180 172Q202 176 225 169" fill="none" stroke="#b9a1e2" stroke-opacity=".55"/>
-              <rect x="165" y="166" width="30" height="2" rx="1" fill="#aaa3b6"/>
-              <text x="180" y="204" text-anchor="middle" fill="#bcb8c8" font-size="10">磁吸 · 液滴 · 涟漪</text>
-            </svg>
-          </a>
-          <div class="demo-copy">
-            <p class="stack">JavaScript · SVG Gooey · Spring</p>
-            <h3>Ambient 液滴停靠</h3>
-            <p>把灵动岛拖进顶部边缘：两侧收窄成水滴，融入边栏，再用一圈轻微涟漪带出隐藏横线。</p>
-            <div class="links">
-              <a class="primary" href="./examples/ambient-water-drop/">运行案例</a>
-              <a href="./notes/ambient-water-drop.html">阅读原理</a>
-            </div>
-          </div>
-        </article>
+      </section>
+
+      <section class="section" id="design" aria-labelledby="design-heading">
+        <span id="notes"></span>
+        <h2 id="design-heading">设计规范</h2>
         <article class="showcase">
           <a class="demo-art" href="./examples/kema-ui-spec/" aria-label="运行 KEMA UI 规范参考实现" style="background:#F2F2F7">
             <svg viewBox="0 0 360 220" aria-hidden="true">
@@ -93,7 +101,7 @@
             </svg>
           </a>
           <div class="demo-copy">
-            <p class="stack">Design System · HTML · CSS</p>
+            <p class="stack">设计规范 · Design System · HTML · CSS</p>
             <h3>KEMA UI 规范</h3>
             <p>一套个人 UI 规范的参考实现：一页一屏、图表优先、矢量图标、傻瓜式交互。</p>
             <div class="links">
@@ -102,28 +110,16 @@
             </div>
           </div>
         </article>
-        <article class="showcase">
-          <a class="demo-art" href="./examples/hackathon-visual-atlas/" aria-label="运行黑客松视觉风格图板" style="background:#111116">
-            <svg viewBox="0 0 360 220" aria-hidden="true">
-              <path d="M40 190 L300 30" stroke="#ff7844" stroke-width="3"/>
-              <path d="M70 200 L330 40" stroke="#c3e6ec" stroke-width="2"/>
-              <text x="36" y="70" fill="#f6eee0" font-size="30" font-weight="800">为创造失眠</text>
-              <text x="36" y="100" fill="#0a84ff" font-size="15" font-family="monospace">[ build ]</text>
-              <rect x="36" y="122" width="120" height="34" rx="17" fill="#ffffff"/>
-              <text x="96" y="144" text-anchor="middle" fill="#1c1c1e" font-size="13" font-weight="600">RSVP</text>
-              <text x="36" y="196" fill="#8e8e93" font-size="11" font-family="monospace">10 MECHANISMS</text>
-            </svg>
-          </a>
-          <div class="demo-copy">
-            <p class="stack">Design Research · HTML · CSS</p>
-            <h3>黑客松视觉风格图板</h3>
-            <p>AdventureX、OpenAI、Luma 分别拆解，再发散到十种视觉机制；附三个独立原型与完整文档。</p>
-            <div class="links">
-              <a class="primary" href="./examples/hackathon-visual-atlas/">运行案例</a>
-              <a href="./notes/hackathon-visual-atlas.html">阅读笔记</a>
-            </div>
-          </div>
+        <div class="section-notes">
+        <article class="note-row">
+          <h3><a href="./notes/layout-spacing.html">UI 布局与间距参考</a></h3>
+          <p>从按钮间距到分栏断点，按四个常见问题整理了 13 份官方指南。</p>
         </article>
+        </div>
+      </section>
+
+      <section class="section" id="wechat" aria-labelledby="wechat-heading">
+        <h2 id="wechat-heading">公众号</h2>
         <article class="showcase">
           <a class="demo-art" href="./examples/wechat-hackathon-styles/" aria-label="运行公众号黑客松推文三版" style="background:#070b1d">
             <svg viewBox="0 0 360 220" aria-hidden="true">
@@ -148,31 +144,29 @@
         </article>
       </section>
 
-      <section class="section notes" id="notes" aria-labelledby="notes-heading">
-        <h2 id="notes-heading">学习笔记</h2>
-        <article class="note-row">
-          <h3><a href="./notes/layout-spacing.html">UI 布局与间距参考</a></h3>
-          <p>从按钮间距到分栏断点，按四个常见问题整理了 13 份官方指南。</p>
-        </article>
-        <article class="note-row">
-          <h3><a href="./notes/voice-reactive.html">从麦克风波形到 Shader 球体</a></h3>
-          <p>拆解音量采样、半径缓动和 Shader uniform 是怎么接在一起的。</p>
-        </article>
-        <article class="note-row">
-          <h3><a href="./notes/ambient-water-drop.html">让灵动岛像水滴一样融入边缘</a></h3>
-          <p>拆解磁吸与展开的独立状态、可反向的弹簧形变，以及液滴消失后出现的涟漪。</p>
-        </article>
-        <article class="note-row">
-          <h3><a href="./notes/kema-ui-spec.html">KEMA UI 规范</a></h3>
-          <p>原则、颜色、字体、间距、组件、验收与脱敏，全部带编号的个人规范。</p>
-        </article>
-        <article class="note-row">
-          <h3><a href="./notes/hackathon-visual-atlas.html">黑客松视觉风格研究</a></h3>
-          <p>十种视觉机制、第一性原理结论与三案分别拆解，先看图板再读文档。</p>
-        </article>
-        <article class="note-row">
-          <h3><a href="./notes/wechat-hackathon-styles.html">公众号黑客松推文：三者分别拆解</a></h3>
-          <p>公众号板块调研：AdventureX 卖身份、OpenAI 卖平台位置、Luma 卖低摩擦报名，分别拆解不融合，附公众号承接方式。</p>
+      <section class="section" id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">研究</h2>
+        <article class="showcase">
+          <a class="demo-art" href="./examples/hackathon-visual-atlas/" aria-label="运行黑客松视觉风格图板" style="background:#111116">
+            <svg viewBox="0 0 360 220" aria-hidden="true">
+              <path d="M40 190 L300 30" stroke="#ff7844" stroke-width="3"/>
+              <path d="M70 200 L330 40" stroke="#c3e6ec" stroke-width="2"/>
+              <text x="36" y="70" fill="#f6eee0" font-size="30" font-weight="800">为创造失眠</text>
+              <text x="36" y="100" fill="#0a84ff" font-size="15" font-family="monospace">[ build ]</text>
+              <rect x="36" y="122" width="120" height="34" rx="17" fill="#ffffff"/>
+              <text x="96" y="144" text-anchor="middle" fill="#1c1c1e" font-size="13" font-weight="600">RSVP</text>
+              <text x="36" y="196" fill="#8e8e93" font-size="11" font-family="monospace">10 MECHANISMS</text>
+            </svg>
+          </a>
+          <div class="demo-copy">
+            <p class="stack">研究 · Design Research · HTML · CSS</p>
+            <h3>黑客松视觉风格图板</h3>
+            <p>AdventureX、OpenAI、Luma 分别拆解，再发散到十种视觉机制；附三个独立原型与完整文档。</p>
+            <div class="links">
+              <a class="primary" href="./examples/hackathon-visual-atlas/">运行案例</a>
+              <a href="./notes/hackathon-visual-atlas.html">阅读笔记</a>
+            </div>
+          </div>
         </article>
       </section>
     </main>
