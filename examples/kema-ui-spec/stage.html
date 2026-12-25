@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEMA UI 规范 · 演示</title>
+<style>
+  /* KEMA UI 规范 v1.2 · 令牌 C1-C8 / 字号 T1-T6 / 间距 L1-L9 */
+  :root{
+    --bg:#F2F2F7; --surface:#FFFFFF; --surface-muted:#E9E9EE;
+    --text:#1C1C1E; --text-muted:#6E6E73;
+    --border:rgba(60,60,67,.12); --accent:#007AFF; --danger:#FF3B30;
+    font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);display:grid;place-items:center;min-height:100dvh;padding:16px}
+  .phone{width:min(100%,390px);height:min(844px,calc(100dvh - 32px));background:var(--bg);
+    border:1px solid var(--border);border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
+  .page{flex:1;padding:20px 16px 12px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+  h1{font-size:28px;font-weight:700;line-height:1.15;display:flex;align-items:center;gap:8px}
+  h1 svg{color:var(--accent)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
+  .label{font-size:13px;color:var(--text-muted)}
+  .big{font-size:36px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+  .ring-wrap{display:flex;align-items:center;gap:20px}
+  .ring{transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+  .ring .track{stroke:var(--surface-muted)}
+  .ring .fill{stroke:var(--accent);stroke-dasharray:251;stroke-dashoffset:88;transition:stroke-dashoffset .4s}
+  .stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--surface-muted);margin:12px 0}
+  .stack i{display:block}
+  .stack .a{background:var(--accent);width:35%}
+  .stack .b{background:#7FB8FF;width:25%}
+  .legend{display:flex;gap:16px;font-size:13px;color:var(--text-muted);flex-wrap:wrap}
+  .legend b{color:var(--text);font-variant-numeric:tabular-nums}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+  .quick button{min-height:48px;border:1px solid var(--border);border-radius:12px;background:var(--bg);
+    font-size:15px;font-weight:600;color:var(--accent);cursor:pointer}
+  .row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0}
+  .row + .row{border-top:1px solid var(--border)}
+  .icon-box{width:36px;height:36px;border-radius:10px;background:rgba(0,122,255,.1);
+    display:grid;place-items:center;color:var(--accent);flex:none}
+  .row .grow{flex:1;min-width:0}
+  .row .title{font-size:15px;font-weight:600}
+  .row .sub{font-size:13px;color:var(--text-muted)}
+  .row .amt{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+  .primary{min-height:52px;border:0;border-radius:12px;background:var(--accent);color:#fff;
+    font-size:16px;font-weight:600;cursor:pointer;width:100%}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);
+    border-top:1px solid var(--border);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  .tabs button{border:0;background:none;display:grid;place-items:center;gap:2px;min-height:48px;
+    font-size:11px;font-weight:500;color:var(--text-muted);cursor:pointer}
+  .tabs button.on{color:var(--accent)}
+  svg{display:block}
+</style>
+</head>
+<body>
+<div class="phone">
+  <main class="page">
+    <h1><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>总览</h1>
+
+    <!-- M5 进度环 + T2 关键数字（示例数据，脱敏） -->
+    <section class="card ring-wrap">
+      <svg class="ring" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+        <circle class="track" cx="48" cy="48" r="40"/>
+        <circle class="fill" id="ring-fill" cx="48" cy="48" r="40"/>
+      </svg>
+      <div>
+        <p class="label">目标进度</p>
+        <p class="big" id="pct">65%</p>
+        <p class="label">还差 <b id="remain">¥350</b></p>
+      </div>
+    </section>
+
+    <!-- M6 堆叠条 -->
+    <section class="card">
+      <p class="label">构成</p>
+      <div class="stack"><i class="a"></i><i class="b"></i></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--accent)"></i>已完成 <b>¥350</b></span>
+        <span><i class="dot" style="background:#7FB8FF"></i>进行中 <b>¥300</b></span>
+        <span><i class="dot" style="background:var(--surface-muted)"></i>待开始 <b>¥350</b></span>
+      </div>
+      <!-- M4 快捷金额 -->
+      <div class="quick">
+        <button data-add="50">+50</button><button data-add="100">+100</button>
+        <button data-add="200">+200</button><button data-add="500">+500</button>
+      </div>
+    </section>
+
+    <!-- L8 每屏 3 条，图标 I1-I5 -->
+    <section class="card" style="padding-top:8px;padding-bottom:8px">
+      <div class="row">
+        <span class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <span class="grow"><span class="title">条目一</span><br><span class="sub">分类 A</span></span>
+        <span class="amt">¥120</span>
+      </div>
+      <div class="row">
+        <span class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+        <span class="grow"><span class="title">条目二</span><br><span class="sub">分类 B</span></span>
+        <span class="amt">¥80</span>
+      </div>
+      <div class="row">
+        <span class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></span>
+        <span class="grow"><span class="title">条目三</span><br><span class="sub">分类 C</span></span>
+        <span class="amt">¥200</span>
+      </div>
+    </section>
+
+    <!-- M3 主按钮，X1 每页一个主行动 -->
+    <button class="primary" id="next">下一步</button>
+  </main>
+
+  <!-- M1 底部页签栏 -->
+  <nav class="tabs" aria-label="主导航">
+    <button class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>总览</button>
+    <button><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>清单</button>
+    <button><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>记录</button>
+    <button><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>设置</button>
+  </nav>
+</div>
+<script>
+  // 演示数据全部虚构（规范 S2 脱敏）
+  let done = 650; const goal = 1000;
+  const pct = document.getElementById('pct');
+  const remain = document.getElementById('remain');
+  const fill = document.getElementById('ring-fill');
+  function render(){
+    const p = Math.min(100, Math.round(done / goal * 100));
+    pct.textContent = p + '%';
+    remain.textContent = '¥' + Math.max(0, goal - done);
+    fill.style.strokeDashoffset = 251 * (1 - p / 100);
+  }
+  document.querySelectorAll('[data-add]').forEach(b =>
+    b.addEventListener('click', () => { done = Math.min(goal, done + +b.dataset.add); render(); }));
+  document.querySelectorAll('.tabs button').forEach(b =>
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+    }));
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KEMA UI 规范 · Elsewhere</title>
+    <link rel="stylesheet" href="../assets/site.css">
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="wordmark" href="../">Elsewhere</a>
+      <nav aria-label="站内导航"><a href="../#examples">交互案例</a><a href="../#notes">学习笔记</a></nav>
+    </header>
+    <main class="article wrap">
+      <h1>KEMA UI 规范</h1>
+      <p class="lead">一套个人 UI 规范，v1.2。极简、克制、系统化。参考实现见<a href="../examples/kema-ui-spec/">案例页</a>，示例数据全部虚构。</p>
+
+      <h2>原则 P1–P6</h2>
+      <p><strong>P1 可视化优先</strong>：能用图表表达的数据不用纯数字列表，一页至少一个图表或进度可视化。</p>
+      <p><strong>P2 一页一屏</strong>：每页在手机一屏内看完，不滑动；溢出拆页签、翻页或底部弹层。</p>
+      <p><strong>P3 松绑优先于完整</strong>：宁可少放也要松，先砍内容，再谈缩小间距。</p>
+      <p><strong>P4 层级分明</strong>：标题 → 主图表/主行动 → 支撑条目。</p>
+      <p><strong>P5 傻瓜式交互</strong>：每页一个主行动按钮，状态靠点按钮推进。</p>
+      <p><strong>P6 图标化</strong>：每个功能配线性矢量图标，禁止 emoji 作图标。</p>
+
+      <h2>颜色 C1–C9</h2>
+      <p>浅灰分组背景 <code>#F2F2F7</code>，白卡片，发丝边框，灰阶文字。唯一强调色为 KEMA 蓝 <code>#007AFF</code>（深色 <code>#0A84FF</code>），只出现在选中态、主按钮、进度、勾选和链接。绿色与靛蓝禁用。</p>
+
+      <h2>字体与间距 T / L</h2>
+      <p>系统无衬线，数字等宽。大标题 28–34px，关键数字 32–40px，正文 15px，次要文字 13px。标题不折行，禁止截断正文。间距阶梯 4/8/12/16/20/24/32px，列表行高至少 56px，触控目标至少 44×44px，列表每屏 2–4 条。</p>
+
+      <h2>组件与交互 M / X</h2>
+      <p>底部页签栏、胶囊分段控件、主按钮、快捷金额按钮、进度环、堆叠条、柱状图、步骤点、底部弹层、状态推进按钮。记录类操作三步内完成，不让用户从状态列表里选状态。</p>
+
+      <h2>验收 A1–A10</h2>
+      <p>一屏看完、无截断裁切重叠、无禁用色、每页有图表、列表条数与行高达标、图标齐全、主行动唯一、深色模式同步、主交互实测、截图逐页检查。任一不通过不得交付。</p>
+
+      <h2>隐私 S1–S3</h2>
+      <p>对外展示的案例、截图与示例数据必须脱敏，示例只用虚构通用数据，反例只描述设计缺陷本身。</p>
+
+      <div class="links"><a href="../examples/kema-ui-spec/">运行案例</a><a href="../#notes">返回学习笔记</a></div>
+    </main>
+  </body>
+</html>

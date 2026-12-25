@@ -7,7 +7,7 @@
 ## 房间里有什么
 
 - **[首页](./index.html)**：所有交互案例和学习笔记的总入口。
-- **[案例目录](./examples)**：每个独立的小实验都待在自己的子目录里，互不干扰。包括用 p5.js 和 Shader Park 写的语音响应背景，以及用 SVG Gooey 与 Spring 写的 Ambient 液滴停靠。
+- **[案例目录](./examples)**：每个独立的小实验都待在自己的子目录里，互不干扰。包括用 p5.js 和 Shader Park 写的语音响应背景，用 SVG Gooey 与 Spring 写的 Ambient 液滴停靠，以及 KEMA UI 规范的参考实现。
 - **[学习笔记](./notes)**：记录做这些案例时踩过的坑、拆解的实现原理和参考资料。
 - **[公共样式](./assets/site.css)**：让首页和笔记保持清爽阅读体验的基础样式。
 - **[公共案例阅读器](./assets/case-viewer.js)**：案例共享的源码加载、行号、鼠标与键盘分栏；布局样式在 `assets/case-viewer.css`。
@@ -30,6 +30,12 @@ node tools/preview.mjs
 - [实现笔记](./notes/ambient-water-drop.html)：独立状态、连续形变、弹簧与涟漪。
 
 此案例同步自 Ambient 的独立动效测试文件，保留已经验证的交互与视觉；播放器和频谱为演示，不包含 Ambient 主体业务逻辑。
+
+## KEMA UI 规范
+
+- [源码与运行效果](./examples/kema-ui-spec/)：一页一屏、图表优先、矢量图标与傻瓜式交互的参考实现，示例数据全部虚构。
+- [独立演示](./examples/kema-ui-spec/stage.html)：进度环、堆叠条、快捷金额与底部页签。
+- [规范笔记](./notes/kema-ui-spec.html)：原则、颜色、字体、间距、组件、验收与脱敏，全部带编号。
 
 ## 接下来想做的事
 
