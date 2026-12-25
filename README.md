@@ -42,6 +42,7 @@ node tools/preview.mjs
 - [源码与运行效果](./examples/hackathon-visual-atlas/)：十种视觉机制图板，案例图片为公开来源外链，仅作学习参考，版权归原作者所有。
 - [独立演示](./examples/hackathon-visual-atlas/stage.html)：图板独立页，内链三个原型与四份拆解文档。
 - [原型 A · 宣言运动型](./examples/hackathon-visual-atlas/prototype-a.html)、[原型 B · 代码原生型](./examples/hackathon-visual-atlas/prototype-b.html)、[原型 C · 活动产品型](./examples/hackathon-visual-atlas/prototype-c.html)：同一占位活动内容，三种互不混合的视觉语言。
+- [顶尖公司图板](./examples/hackathon-visual-atlas/companies.html)：Apple、Samsung 等九家公司的细节与品位拆解，配套文档 [top-companies.md](./examples/hackathon-visual-atlas/docs/top-companies.md)，图片为公开来源外链，仅作学习参考。
 - [研究笔记](./notes/hackathon-visual-atlas.html)：十种机制、第一性原理结论与文档索引。
 
 ## 接下来想做的事

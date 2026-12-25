@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>顶尖公司视觉图板</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f5f5f5;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}h1{font-size:30px;margin:0 0 8px}header p{color:#aaa;line-height:1.7}
+.grid{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#1a1a1a;border:1px solid #2c2c2c;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;display:block;background:#222}
+.card .b{padding:16px}.tag{font-size:12px;letter-spacing:.14em;color:#0a84ff}.card h2{font-size:19px;margin:6px 0}.card p{color:#bbb;line-height:1.7;font-size:14.5px;margin:0}
+.sw{display:flex;gap:6px;margin-top:12px}.sw i{width:26px;height:14px;border-radius:4px;display:block}
+</style></head><body>
+<header><h1>顶尖公司视觉图板：细节与品位</h1><p>九家九种信任机制。品位 = 可审计的判断力证据 ÷ 喊叫的音量。图片为公开来源外链，仅作学习参考，版权归原作者；第三方转载已在配套文档标注。配合《顶尖公司视觉拆解》阅读。</p></header>
+<nav style="max-width:1100px;margin:auto;padding:0 20px 4px;display:flex;flex-wrap:wrap;gap:10px"><a href="./stage.html" style="color:#0a84ff">十种机制图板</a><a href="./docs/top-companies.md" style="color:#0a84ff">顶尖公司视觉拆解文档</a><a href="../../notes/hackathon-visual-atlas.html" style="color:#0a84ff">研究笔记</a></nav>
+<div class="grid" id="g"></div>
+<script>
+const D=[
+["11a 产品圣殿型 · 克制叙事","Apple","一屏一命题，机身占下半屏。少说即地位，留白是隔离带。","https://blueringed.com/wp-content/uploads/2025/02/Screenshot-2025-02-16-at-18.19.14.png",["#000","#f5f5f7","#86868b","#0a84ff"]],
+["11b 实验室证明型 · 场景证明","Samsung","Hero 克制，中段场景与规格横向并置。说清即能力。","https://images.samsung.com/is/image/samsung/p6pim/africa_pt/2501/feature/africa_pt-feature-galaxy-s25-ultra-544697166?$FB_TYPE_A_JPG$",["#0b1020","#f6f6f6","#8a8f98","#0a84ff"]],
+["11a 产品圣殿型 · 创作者权威","Sony","黑场供奉单主角，色彩由成果影像提供。不可见性能的影像化。","https://www.sony.jp/headphone/special/1000Xseries/img/kv/kv_prod-whm6.webp",["#050607","#f5f5f2","#3a3f44","#c8a24a"]],
+["11b 实验室证明型 · 工程剖面","Dyson","剖开给你看：红热蓝冷绿电路，颜色是图例不是氛围。","https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/adobetarget/pdp2026/492458-01/3.jpg",["#0b0b0c","#fff8e6","#e4572e","#0a84ff"]],
+["11a 产品圣殿型 · 家居雕塑","Bang & Olufsen","产品只占三成，房间共同背书。电子产品迁移到家具类别。","https://images.ctfassets.net/8cd2csgvqd3m/nZTlOpvIzv9suMki5iGUe/fdca096f1711d1c6c2f1ec1e58406f05/makeitcount_beosound_balance_black_201510_01_9x16.webp",["#191817","#fcfaee","#a98a68","#555555"]],
+["11a 产品圣殿型 · 遗产暗号","Leica","全图一个饱和色：红点小于1%。敢没有红点才是最高阶。","https://www.mensjournal.com/.image/w_1920,q_auto:good,c_limit/MTk2MTM1OTk3MzI0MzM4MzIx/1-leica-m11-camera.jpg",["#111111","#ffffff","#c0c0c0","#e2001a"]],
+["遗产层 · 功能主义","Braun · Rams 时代","形态全由功能决定，界面即说明书。Less, but better。","https://sdg-migration-id.s3.amazonaws.com/SK_4___1956___Hans_Gugelot_and_Dieter_Rams.jpg",["#f2f0eb","#d8d4cc","#222222","#8a8f98"]],
+["现行层 · 货架打法","Braun · 现行官网","斜置悬浮加功效数字。遗产在博物馆，官网在货架。","https://media.product.which.co.uk/prod/images/original/37d84fe71240-braun-series-5-52-generation.jpg",["#101418","#dfe9f2","#8a8f98","#0a84ff"]],
+["08子型 · 药剂师编辑","Aesop","暖米白底、琥珀瓶、标签小字密排。信息在场，但不喊叫。","https://www.aesop.co.nz/dw/image/v2/BFZM_PRD/on/demandware.static/-/Sites-aesop-master-catalog/default/dw0203529d/images/products/SK60/Aesop_Skin_Lucent_Facial_Concentrate_60mL_Front_2000x2000px.jpg?sw=1306&sh=1306&sm=cut&q=70&bgcolor=fffef2",["#fffef2","#8a5a2b","#1c1c1e","#d8cfc0"]],
+["08子型 · 反品牌","MUJI","地平线广告空景超95%。空，不是极简；这就够了。","https://images.surfacemag.com/app/uploads/2017/11/20184941/kenya-hara-horizon-long-2000x882.jpg",["#e8e2d4","#b9c4c9","#6b6257","#7f0019"]],
+["宣告层 · 发布会","Samsung Unpacked","巨屏成为舞台建筑。官网证明，推文宣告。","https://img.global.news.samsung.com/pe/wp-content/uploads/2025/01/Samsung-Mobile-Galaxy-Unpacked-2025-S25-series-Highlights-From-Unpacked-2025_Thumbnail.jpg",["#070a14","#f5f5f5","#3a4a6b","#0a84ff"]]
+];
+const g=document.getElementById('g');
+D.forEach(d=>{
+  const card=document.createElement('article');card.className='card';
+  const img=document.createElement('img');img.src=d[3];img.alt=d[1];img.loading='lazy';card.appendChild(img);
+  const b=document.createElement('div');b.className='b';
+  const tag=document.createElement('div');tag.className='tag';tag.textContent=d[0];b.appendChild(tag);
+  const h=document.createElement('h2');h.textContent=d[1];b.appendChild(h);
+  const p=document.createElement('p');p.textContent=d[2];b.appendChild(p);
+  const sw=document.createElement('div');sw.className='sw';
+  d[4].forEach(c=>{const i=document.createElement('i');i.style.background=c;sw.appendChild(i);});
+  b.appendChild(sw);card.appendChild(b);g.appendChild(card);
+});
+</script></body></html>
