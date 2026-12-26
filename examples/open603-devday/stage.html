@@ -1,10 +1,10 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Open 603 / Layer Lab</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#141414;color:#eee;font:14px Arial,sans-serif}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;padding:16px 3vw;border-bottom:1px solid #383838}strong{font-size:22px;letter-spacing:-1px}b{color:#bdff39}main{max-width:1400px;margin:auto;display:grid;grid-template-columns:1fr 330px}section{display:grid;place-items:center;padding:20px;background:radial-gradient(#333 1px,transparent 1px) 0 0/14px 14px}#board{width:min(100%,78vh);aspect-ratio:1;touch-action:none}svg{width:100%;height:auto;display:block;cursor:grab}button,input,select{border:1px solid #434343;border-radius:5px;padding:10px;background:#232323;font:inherit;color:inherit;cursor:pointer}button:hover{border-color:white}.on{background:#bdff39;color:#111}aside{padding:18px;background:#1c1c1c}#list{max-height:35vh;overflow:auto;margin:12px 0}#list button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:8px}input{min-width:0;width:100%}input[type=color]{padding:2px;height:38px;width:46px}p{line-height:1.65;color:#bbb;font-size:13px}label{flex:1}#word{margin-top:10px}.row{margin:10px 0}h3{margin:0} @media(max-width:760px){main{display:block}section{padding:10px}#board{width:min(100%,46vh)}#list{max-height:150px}button{padding:8px}header{padding:10px}aside{padding:12px}}</style>
 <header><strong>Open 603 <b>/ Layers</b></strong><nav></nav><button id="save">导出整图 SVG</button></header>
-<main><section><div id="board"></div></section><aside><h3 id="title"></h3><p id="tip"></p><div class="row"><button id="hide">隐藏</button><button id="up">上移一层</button><button id="down">下移一层</button><input aria-label="颜色" type=color id="color"></div><input id="word" aria-label="文字"><div class="row"><label>X<input type=number id="x"></label><label>Y<input type=number id="y"></label><label>角度<input type=number id="angle"></label></div><div class="row"><button id="one">导出单层 SVG</button><button id="reset">重置本张</button></div><div id="list"></div><p>点画面或列表选层，拖动移动。灰色空心圆表示已隐藏。修改仅保留在当前页面，刷新前请导出。</p></aside></main>
+<main><section><div id="board"></div></section><aside><h3 id="title"></h3><p id="tip"></p><div class="row"><button id="hide">隐藏</button><button id="up">上移一层</button><button id="down">下移一层</button><input aria-label="颜色" type=color id="color"></div><input id="word" aria-label="文字"><div class="row"><label>X<input type=number id="x"></label><label>Y<input type=number id="y"></label><label>角度<input type=number id="angle"></label></div><div class="row"><button id="one">导出单层 SVG</button><button id="reset">重置本张</button><button id="move">拖动移动：关</button></div><div id="list"></div><p>点画面或列表选层。触摸默认只选层、不移动，避免滑动页面时误拖图层；需要移动时先打开「拖动移动」，鼠标可直接拖。灰色空心圆表示已隐藏。修改仅保留在当前页面，刷新前请导出。</p></aside></main>
 <script src="./open603.js"></script><script>
 const $=s=>document.querySelector(s),board=$('#board'),names=['贴纸','方阵','宿舍','海浪'],tips=['可分别拖动角色、票根与红裤子。像素字支持英文、数字、空格、! 和 >。','外围每个色块独立，中心方块和两段标题可以修改。','照片为局部抠图。移开标题和物件会露出近似补底。页眉与屏幕数字为轮廓。','浪体为透明纹理，飞沫、标题、跑步角色与地平线分层。']
-let state=structuredClone(scenes),i=0,idx,drag
+let state=structuredClone(scenes),i=0,idx,drag,moveOn=false
 const row=()=>state[i][idx]
 function paint(){
  board.replaceChildren(render(state[i]))
@@ -18,7 +18,7 @@ function update(){
 }
 function choose(j){i=j;idx=state[i].length-1;[...$('nav').children].forEach((b,n)=>b.className=n===i?'on':'');update();$('#list').scrollTop=0}
 names.forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>choose(j);$('nav').append(b)});choose(0)
-board.onpointerdown=e=>{let g=e.target.closest('g');if(!g)return;idx=[...board.firstChild.children].indexOf(g);if(idx<0)return;board.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,row().x,row().y];update()}
+board.onpointerdown=e=>{let g=e.target.closest('g');if(!g)return;idx=[...board.firstChild.children].indexOf(g);if(idx<0)return;if(moveOn||e.pointerType==='mouse'){board.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,row().x,row().y]}update()}
 board.onpointermove=e=>{if(!drag||idx===0)return;let [a,b,u,v]=drag,z=1536/board.clientWidth;row().x=Math.round(u+(e.clientX-a)*z);row().y=Math.round(v+(e.clientY-b)*z);paint()}
 board.onlostpointercapture=board.onpointercancel=board.onpointerup=()=>{drag=null;paint()}
 for(let k of ['x','y','angle'])$('#'+k).onchange=e=>{row()[k]=Number(e.target.value);paint()}
@@ -26,6 +26,7 @@ $('#color').oninput=e=>{row().color=e.target.value;paint()}
 $('#word').oninput=e=>{row().val=e.target.value;paint()}
 $('#hide').onclick=()=>{row().off=!row().off;update()}
 for(let [k,d] of [['up',1],['down',-1]])$('#'+k).onclick=()=>{let a=state[i],j=idx+d;if(j<0||j>=a.length)return;[a[idx],a[j]]=[a[j],a[idx]];idx=j;update()}
+$('#move').onclick=()=>{moveOn=!moveOn;$('#move').textContent='拖动移动：'+(moveOn?'开':'关');$('#move').className=moveOn?'on':''}
 $('#reset').onclick=()=>{state[i]=structuredClone(scenes[i]);choose(i)}
 function save(single){
  let p=row(),svg=render(single?[{...p,x:0,y:0,angle:0,off:false}]:state[i])
