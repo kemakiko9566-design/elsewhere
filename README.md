@@ -7,7 +7,7 @@
 ## 房间里有什么
 
 - **[首页](./index.html)**：按板块整理的总入口——交互实验、设计规范、公众号、研究。笔记不再单独成区，挂回对应案例卡；无案例的笔记（如布局与间距参考）挂在其所属板块内。
-- **[案例目录](./examples)**：每个独立案例待在自己的子目录里，互不干扰。板块归属：交互实验（语音响应背景、Ambient 液滴停靠）、设计规范（KEMA UI 规范参考实现）、公众号（黑客松推文三版）、研究（黑客松视觉风格图板——跨媒介的视觉机制研究，单列研究板块，不与公众号推文案例混放）。
+- **[案例目录](./examples)**：每个独立案例待在自己的子目录里，互不干扰。板块归属：交互实验（语音响应背景、Ambient 液滴停靠）、设计规范（KEMA UI 规范参考实现）、公众号（黑客松推文三版）、研究（黑客松视觉风格图板、Open 603 DevDay 视觉实验——跨媒介的视觉机制研究，单列研究板块，不与公众号推文案例混放）。
 - **[学习笔记](./notes)**：记录踩过的坑、拆解的实现原理和参考资料，与案例同名对应（如 `notes/voice-reactive.html` 对 `examples/voice-reactive/`）。
 - **[公共样式](./assets/site.css)**：让首页和笔记保持清爽阅读体验的基础样式。
 - **[公共案例阅读器](./assets/case-viewer.js)**：案例共享的源码加载、行号、鼠标与键盘分栏；布局样式在 `assets/case-viewer.css`。
@@ -47,6 +47,15 @@ node tools/preview.mjs
 - [现代海报图板](./examples/hackathon-visual-atlas/modern-posters.html)：1945→今天 12 种海报机制，配套文档 [modern-posters.md](./examples/hackathon-visual-atlas/docs/modern-posters.md)，图片为公开来源外链，仅作学习参考。
 - [游戏与软件图板](./examples/hackathon-visual-atlas/games-software.html)：游戏 G1–G9 世界先行 + 软件 S1–S7 系统证明（21 张卡），配套文档 [games-software.md](./examples/hackathon-visual-atlas/docs/games-software.md)，图片为公开来源外链，仅作学习参考，版权与游戏 IP 归权利方所有。
 - [研究笔记](./notes/hackathon-visual-atlas.html)：十种机制、第一性原理结论与文档索引。
+
+## Open 603 DevDay 视觉实验
+
+- [源码与运行效果](./examples/open603-devday/)：研究板块案例。贴纸、方阵、宿舍、海浪四张 KV 拆成 115 个可编辑图层（拖动、隐藏、调层级、改色改字、导出整图/单层 SVG），青蛙、黄熊、红裤企鹅三只角色贯穿全套视觉。
+- [独立演示](./examples/open603-devday/stage.html)：图层编辑器独立页，四张画布可切换。
+- [可复用组件](./examples/open603-devday/open603.js)：场景数据、抠图素材、SVG 渲染器与 `<open603-layers variant="stickers|grid|dorm|wave">` 自定义元素，编辑器与组件共用同一份数据。
+- [源图](./examples/open603-devday/assets/)：宿舍全景、手部特写、DevDay 横图、玩偶特写、像素海浪五张原始素材。
+- [拆解笔记](./notes/open603-devday.html)：Visual / Prompt / Breakdown / Implementation / Experiment 五段结构。
+- [原始提示词](./examples/open603-devday/prompts.md)：宿舍组图的固定段 + 01–04 镜头段（对应四张源图），及 05–07 待生成镜头、选片与修正规则。
 
 ## 公众号黑客松推文三版
 

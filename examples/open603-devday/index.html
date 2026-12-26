@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Open 603 DevDay 视觉实验：贴纸、方阵、宿舍、海浪四张 KV 拆成 115 个可编辑图层，可拖动、隐藏、调层级、改色改字并导出 SVG。">
+    <title>Open 603 DevDay 视觉实验 · Elsewhere</title>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/case-viewer.css">
+    <script src="../../assets/case-viewer.js" defer></script>
+  </head>
+  <body class="case-page">
+    <header class="case-header">
+      <a class="case-back" href="../../#research">返回研究</a>
+      <h1>Open 603 DevDay 视觉实验</h1>
+      <a href="../../notes/open603-devday.html">阅读拆解</a>
+    </header>
+    <main class="case-layout" style="--source-width:34%">
+      <section class="case-pane source-pane" id="source-pane" data-source="./stage.html" aria-labelledby="source-heading">
+        <header class="pane-header">
+          <h2 id="source-heading">编辑器源码</h2>
+          <span class="source-filename">stage.html</span>
+        </header>
+        <p class="source-status" id="source-status" role="status">正在加载源码…</p>
+        <div class="source-reader" id="source-reader" role="region" aria-label="stage.html 完整源码" tabindex="0" hidden>
+          <pre class="line-numbers" aria-hidden="true" id="source-lines"></pre>
+          <pre class="source-code"><code id="source-code"></code></pre>
+        </div>
+      </section>
+      <div class="case-divider" id="case-divider" role="separator" aria-label="调整源码栏宽度" aria-controls="source-pane" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34" tabindex="0"></div>
+      <section class="case-pane stage-pane" aria-labelledby="stage-heading">
+        <header class="pane-header">
+          <h2 id="stage-heading">运行效果</h2>
+          <a href="./stage.html" target="_blank" rel="noopener noreferrer">独立打开 ↗</a>
+        </header>
+        <iframe class="case-stage" src="./stage.html" title="Open 603 DevDay 图层编辑器预览"></iframe>
+      </section>
+    </main>
+  </body>
+</html>

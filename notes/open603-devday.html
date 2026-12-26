@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Open 603 DevDay 视觉实验 · Elsewhere</title>
+    <link rel="stylesheet" href="../assets/site.css">
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="wordmark" href="../">Elsewhere</a>
+      <nav aria-label="站内导航"><a href="../#research">研究</a><a href="../examples/open603-devday/">运行案例</a></nav>
+    </header>
+    <main class="article wrap">
+      <h1>Open 603 DevDay 视觉实验</h1>
+      <p class="lead">一组宿舍黑客松的视觉系统：四张 KV 不是四张死图，而是 115 个可拖动、隐藏、调层级、改色改字的图层。青蛙、黄熊、红裤企鹅三只角色贯穿其中，是这套视觉的记忆锚点。运行案例见<a href="../examples/open603-devday/">图层编辑器</a>。</p>
+
+      <h2>Visual · 四张画布</h2>
+      <p><strong>贴纸（30 层）· Pixel Art / Sticker Collage。</strong>橙色主票打底，荧光绿 BUILD、紫色 TEST 票根、蓝色印章、SHOW 与 RUN IT 横幅以不同角度叠压。像素字体把 OPEN 603 DEVDAY 变成可拼贴的物料，而不是排版文字；定位十字和票根虚线保留了印刷稿的未完成感。研究点：色块碰撞的面积比、旋转角的节奏、像素字在不同底色上的可读性。</p>
+      <p><strong>方阵（56 层）· Computational Minimalism。</strong>53 个青色方格从中心向外扩散、透明度衰减，中心实心方块承载 Open 603 / DevDay 两段标题。没有角色、没有照片，视觉重心完全由网格密度和明度梯度建立。研究点：扩散半径与衰减曲线的关系、留白率、极简画面里标题的位置权重。</p>
+      <p><strong>宿舍（15 层）· Fisheye / Direct Flash。</strong>鱼眼广角把上床下桌、台灯、面包板、笔记本和三只玩偶压进一个圆形视野，页眉 Open 603 DevDay 与屏幕上的 603 是独立轮廓层。场景叙事靠真实物件：元器件盒、焊台、马克杯、水壶，每件都在说「这里有人在做东西」。研究点：鱼眼畸变如何制造亲密感、直闪的高光与硬阴影、照片抠图层移开后露出的补底。</p>
+      <p><strong>海浪（14 层）· Digital Fragmentation。</strong>深蓝浪体上半部碎成像素飞沫，下半部保持整块纯蓝，OPEN 603 DEVDAY 以细线字压在浪面，三只角色在右下角沿地平线奔跑。自然纹理到数字像素的过渡带就是这张图的主角。研究点：碎裂的粒径梯度、纯蓝面积占比、细线字在高饱和底上的呼吸感。</p>
+
+      <h2>源图</h2>
+      <p>宿舍画布的照片层来自这组源图：<a href="../examples/open603-devday/assets/devday-wide.jpg">DevDay 横图</a>（画布底图）、<a href="../examples/open603-devday/assets/dorm-wide.jpg">宿舍全景</a>、<a href="../examples/open603-devday/assets/hand-breadboard.jpg">手部与面包板特写</a>、<a href="../examples/open603-devday/assets/plush-closeup.jpg">玩偶特写</a>；海浪的浪体纹理来自<a href="../examples/open603-devday/assets/pixel-wave.jpg">像素海浪源图</a>。</p>
+
+      <h2>Prompt · 提示词</h2>
+      <p>宿舍组图的原始提示词已归档：每次上传同一张宿舍原图，复制「固定段」加一个「镜头段」一起发送；局部特写以镜头段取景为准，画外物件留在原位。完整原文（含可继续生成的 05–07 镜头、选片与修正、单项修正模板）见<a href="../examples/open603-devday/prompts.md">prompts.md</a>。</p>
+      <p><strong>固定段（身份锚点）：</strong>锁定同一间宿舍、同一张桌子、物件左右次序、三只玩偶位置、屏幕只有白色 603、直闪加暖钨丝灯、深阴影与轻微桶形畸变，并明确禁止霓虹、影棚光、CGI 光泽、重复吉祥物和露脸。</p>
+      <pre><code>Use the attached image as the canonical photograph of ONE specific Chinese college dorm desk at night. Preserve identity, materials, arrangement, wear and scale. Silver tubular loft bunk with blue plaid bedding, dark window with a few lit squares, honey wood desk. From seated viewer&#x27;s left to right: books and lit white adjustable lamp, botanical ceramic mug, black bottle, center silver laptop on whose black display only the white bold condensed digits 603 appear, green frog plush with protruding white eyes resting on top bezel, round yellow teddy bear then black and white penguin wearing red drawstring shorts hanging side by side under right shelf, striped towel, white power strip, iron stand. Breadboard and jumper wires on left foreground. Adult students wear charcoal, burgundy, pale grey sweatshirts. Same tactile candid compact camera direct hard flash, warm tungsten lamp, deep shadows with crisp contact shadows, subtle grain and wide angle barrel distortion. No neon, no studio lighting, no glossy CGI, no other rooms, no duplicate mascots, no visible faces.</code></pre>
+      <p><strong>01 左右扩图 · 横幅</strong> → devday-wide.jpg 横幅</p>
+      <pre><code>OUTPAINT to a landscape 16:9 wide event banner. Keep the original square scene centered including exact typography &quot;Open 603 DevDay&quot; once across the original central top, 3 hands and framing. Extend the dorm naturally beyond both left and right borders with dark bunk uprights, a glimpse of a hanging backpack and the neighboring desk edge. Continue the existing lines of the bed. No mirrored objects, no borders, no additional lettering.</code></pre>
+      <p><strong>02 插线 · 实验板特写</strong> → hand-breadboard.jpg 特写</p>
+      <pre><code>NEW SHOT 1: portrait 4:5 tight overhead documentary insert from directly above the FRONT LEFT desk. The actual breadboard, multicolor jumper wires and tiny illuminated red LED fill the foreground, an adult hand in a burgundy cuff gently seats one jumper. Only cropped laptop keyboard at upper right. The toy mascots and display are outside this crop, do not move them here. No overlay text or typography.</code></pre>
+      <p><strong>03 目击者 · 玩偶肖像</strong> → plush-closeup.jpg 肖像</p>
+      <pre><code>NEW SHOT 2: portrait 4:5 intimate character portrait from the laptop keyboard looking up towards the underside of the right shelf. Extreme close-up on the exact dangling yellow teddy and red shorts penguin occupying the right two thirds. Green frog on screen rim at lower left, partly cropped laptop, dark window bokeh behind. Preserve plush embroidery and metal rings. No hands. No added type or graphic overlay.</code></pre>
+      <p><strong>04 散场 · 空座位</strong> → dorm-wide.jpg 空座位</p>
+      <pre><code>NEW SHOT 3: square wide environmental photograph shot diagonally from the left end near the books looking down the desk, camera slightly above the white lamp. After the demo, all people gone, no hands. The empty chair back is close in the bottom right, open laptop still displaying 603, same three plush mascots in correct places. Lamp glows brightly at left, glimpse of a neighboring bunk in deep shadow. Quiet late-night feeling, preserve direct flash. No headline, no text outside screen.</code></pre>
+      <p><strong>选片顺序：</strong>先看空间（台灯在左、熊与企鹅在右，机位可变、实物位置不可交换），再看角色（青蛙趴屏幕、熊黄、企鹅红抽绳裤），再查直闪阴影与暗窗，最后查手指、导线、挂环与拼写。扩图可能重绘原画面，不能视作像素级无损拼接；正式标题建议以网页文字另排。</p>
+
+      <h2>Breakdown · 拆解</h2>
+      <p><strong>构图：</strong>四张共用 1536×1536 方画布。贴纸靠对角叠压制造动势；方阵靠中心扩散制造静止的重心；宿舍靠鱼眼圆框把视线锁在屏幕 603；海浪靠上下分带，上疏下密。</p>
+      <p><strong>色彩：</strong>每张只用一个主导色加一个撞色——橙×荧光绿、青×白、暖黄灯光×黑、纯蓝×纸白。角色色（蛙绿、熊黄、企鹅红裤）是跨画布的恒定色，换底不换角色。</p>
+      <p><strong>字体：</strong>三种字形对应三种语气——像素字是物料、粗黑体是宣言、细线字是签名。同一组词 OPEN 603 DEVDAY 在四张里以四种形态出现，本身就是字体实验。</p>
+      <p><strong>材质：</strong>像素颗粒、票根虚线、照片噪点、浪体碎粒，四种材质都指向「未完成、手工、正在制作」，和 DevDay 的语境一致。</p>
+
+      <h2>Implementation · 实现</h2>
+      <p>场景数据、抠图素材、SVG 渲染器和自定义元素都在 <code>examples/open603-devday/open603.js</code>，可单独复用：</p>
+      <pre><code>&lt;script src&#61;"./open603.js"&gt;&lt;/script&gt;
+&lt;open603-layers variant="stickers"&gt;&lt;/open603-layers&gt;
+&lt;!-- variant: stickers | grid | dorm | wave --&gt;</code></pre>
+      <p><code>stage.html</code> 在同一份数据上加编辑器：点选或列表选层、拖动移动、隐藏、上下移层、改色、改像素字与标题文字、改坐标与角度，导出整图或单层 SVG。图层类型共六种：色块、路径、像素字、普通文字、圆形、抠图照片；照片层可用颜色做 alpha 蒙版染色。</p>
+
+      <h2>Experiment · 待记录</h2>
+      <p>海浪从生成图到像素碎裂处理的过程值得单独补一篇：源图、处理参数（粒径、阈值、抖动方式）、失败版本各留一张。宿舍组图的机位与选片规则已由原始提示词文档记录（见 Prompt 节）；05 夜窗反射、06 准备演示、07 收工三个镜头尚未生成，生成后补入源图与选片记录。</p>
+
+      <div class="links"><a class="primary" href="../examples/open603-devday/">运行案例</a><a href="../#research">返回研究</a></div>
+    </main>
+  </body>
+</html>
