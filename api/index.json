@@ -1,0 +1,128 @@
+{
+  "name": "Elsewhere",
+  "base_url": "https://kemakiko9566-design.github.io/elsewhere",
+  "generated_by": "tools/build-api.mjs",
+  "sections": [
+    {
+      "id": "interactive",
+      "title": "交互实验",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/#interactive"
+    },
+    {
+      "id": "design",
+      "title": "设计规范",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/#design"
+    },
+    {
+      "id": "research",
+      "title": "研究",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/#research"
+    }
+  ],
+  "cases": [
+    {
+      "slug": "ambient-water-drop",
+      "title": "Ambient 液滴停靠",
+      "description": "把灵动岛拖进顶部边缘：两侧收窄成水滴，融入边栏，再用一圈轻微涟漪带出隐藏横线。",
+      "status": "published",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/examples/ambient-water-drop/",
+      "stage_url": "https://kemakiko9566-design.github.io/elsewhere/examples/ambient-water-drop/stage.html",
+      "cover_url": "https://kemakiko9566-design.github.io/elsewhere/assets/covers/ambient-water-drop.jpg",
+      "note_url": "https://kemakiko9566-design.github.io/elsewhere/notes/ambient-water-drop.html"
+    },
+    {
+      "slug": "hackathon-visual-atlas",
+      "title": "黑客松视觉风格图板",
+      "description": "AdventureX、OpenAI、Luma 分别拆解，再发散到十种视觉机制；附三个独立原型与完整文档。",
+      "status": "published",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/examples/hackathon-visual-atlas/",
+      "stage_url": "https://kemakiko9566-design.github.io/elsewhere/examples/hackathon-visual-atlas/stage.html",
+      "cover_url": "https://kemakiko9566-design.github.io/elsewhere/assets/covers/hackathon-visual-atlas.jpg",
+      "note_url": "https://kemakiko9566-design.github.io/elsewhere/notes/hackathon-visual-atlas.html"
+    },
+    {
+      "slug": "kema-ui-spec",
+      "title": "KEMA UI 规范",
+      "description": "一套个人 UI 规范的参考实现：一页一屏、图表优先、矢量图标、傻瓜式交互。",
+      "status": "published",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/examples/kema-ui-spec/",
+      "stage_url": "https://kemakiko9566-design.github.io/elsewhere/examples/kema-ui-spec/stage.html",
+      "cover_url": "https://kemakiko9566-design.github.io/elsewhere/assets/covers/kema-ui-spec.jpg",
+      "note_url": "https://kemakiko9566-design.github.io/elsewhere/notes/kema-ui-spec.html"
+    },
+    {
+      "slug": "open603-devday",
+      "title": "Open 603 DevDay 视觉实验",
+      "description": "贴纸、方阵、宿舍、海浪四张 KV 拆成 115 个可编辑图层：拖动、隐藏、调层级、改色改字，导出 SVG。青蛙、黄熊、红裤企鹅贯穿全套视觉。",
+      "status": "published",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/examples/open603-devday/",
+      "stage_url": "https://kemakiko9566-design.github.io/elsewhere/examples/open603-devday/stage.html",
+      "cover_url": "https://kemakiko9566-design.github.io/elsewhere/assets/covers/open603-devday.jpg",
+      "note_url": "https://kemakiko9566-design.github.io/elsewhere/notes/open603-devday.html"
+    },
+    {
+      "slug": "voice-reactive",
+      "title": "语音响应背景",
+      "description": "对着麦克风说话，让毛玻璃后面的两个紫色球体随声音在原地缩放。",
+      "status": "published",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/examples/voice-reactive/",
+      "stage_url": "https://kemakiko9566-design.github.io/elsewhere/examples/voice-reactive/stage.html",
+      "cover_url": "https://kemakiko9566-design.github.io/elsewhere/assets/covers/voice-reactive.jpg",
+      "note_url": "https://kemakiko9566-design.github.io/elsewhere/notes/voice-reactive.html"
+    },
+    {
+      "slug": "wechat-hackathon-styles",
+      "title": null,
+      "description": null,
+      "status": "draft",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/examples/wechat-hackathon-styles/",
+      "stage_url": "https://kemakiko9566-design.github.io/elsewhere/examples/wechat-hackathon-styles/stage.html",
+      "cover_url": null,
+      "note_url": "https://kemakiko9566-design.github.io/elsewhere/notes/wechat-hackathon-styles.html"
+    }
+  ],
+  "notes": [
+    {
+      "slug": "ambient-water-drop",
+      "title": "让灵动岛像水滴一样融入边缘",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/notes/ambient-water-drop.html",
+      "case_slug": "ambient-water-drop"
+    },
+    {
+      "slug": "hackathon-visual-atlas",
+      "title": "黑客松视觉风格研究",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/notes/hackathon-visual-atlas.html",
+      "case_slug": "hackathon-visual-atlas"
+    },
+    {
+      "slug": "kema-ui-spec",
+      "title": "KEMA UI 规范",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/notes/kema-ui-spec.html",
+      "case_slug": "kema-ui-spec"
+    },
+    {
+      "slug": "layout-spacing",
+      "title": "UI 布局与间距参考",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/notes/layout-spacing.html",
+      "case_slug": null
+    },
+    {
+      "slug": "open603-devday",
+      "title": "Open 603 DevDay 视觉实验",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/notes/open603-devday.html",
+      "case_slug": "open603-devday"
+    },
+    {
+      "slug": "voice-reactive",
+      "title": "从麦克风波形到 Shader 球体",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/notes/voice-reactive.html",
+      "case_slug": "voice-reactive"
+    },
+    {
+      "slug": "wechat-hackathon-styles",
+      "title": "公众号黑客松推文：三者分别拆解",
+      "url": "https://kemakiko9566-design.github.io/elsewhere/notes/wechat-hackathon-styles.html",
+      "case_slug": "wechat-hackathon-styles"
+    }
+  ]
+}

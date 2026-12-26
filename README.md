@@ -11,7 +11,8 @@
 - **[学习笔记](./notes)**：记录踩过的坑、拆解的实现原理和参考资料，与案例同名对应（如 `notes/voice-reactive.html` 对 `examples/voice-reactive/`）。
 - **[公共样式](./assets/site.css)**：让首页和笔记保持清爽阅读体验的基础样式。
 - **[公共案例阅读器](./assets/case-viewer.js)**：案例共享的源码加载、行号、鼠标与键盘分栏；布局样式在 `assets/case-viewer.css`。
-- **[开发工具](./tools)**：本地静态预览和发布前检查，不需要安装构建依赖。
+- **[开发工具](./tools)**：本地静态预览、发布前检查与 API 索引生成，不需要安装构建依赖。
+- **[规范与接口](./docs)**：[笔记上传与管理规范](./docs/NOTES-SPEC.md)、[视觉限定规范](./docs/VISUAL-SPEC.md)、[接口文档](./docs/API.md)；机器可读索引在 [api/index.json](./api/index.json)，Agent 工作约定见 [AGENTS.md](./AGENTS.md)。
 
 ## 在本地跑起来
 
@@ -95,6 +96,7 @@ notes/
 tools/
   preview.mjs                 本地预览
   check.mjs                   站内链接、源码路径与 JavaScript 语法检查
+  build-api.mjs               生成 api/index.json 机器可读索引
 ```
 
 案例目录使用稳定的小写连字符名称。每个案例拥有自己的运行资源，避免相互引用其他案例的内部文件；确实需要多个案例复用的代码才放入 `assets/`。公共阅读器通过源码栏的 `data-source` 指定相对源码地址，预览通过 iframe 指向本案例的 `stage.html`。
