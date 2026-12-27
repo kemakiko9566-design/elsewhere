@@ -52,7 +52,9 @@ node tools/preview.mjs
 ## Open 603 DevDay 视觉实验
 
 - [源码与运行效果](./examples/open603-devday/)：研究板块案例。贴纸、方阵、宿舍、海浪四张 KV 拆成 115 个可编辑图层（拖动、隐藏、调层级、改色改字、导出整图/单层 SVG），青蛙、黄熊、红裤企鹅三只角色贯穿全套视觉。
-- [独立演示](./examples/open603-devday/stage.html)：图层编辑器独立页，四张画布可切换。
+- [最新动态封面](./examples/open603-devday/stage.html)：V12 像素字体版，三只角色入场后停留，标题保留，卷浪高潮构图持续播放局部浪花。
+- [V12 归档](./examples/open603-devday/Open603-DevDay-V12.html)：原始独立 HTML。
+- [原图层编辑器](./examples/open603-devday/layer-editor.html)：保留原四张可切换画布与图层编辑功能。
 - [可复用组件](./examples/open603-devday/open603.js)：场景数据、抠图素材、SVG 渲染器与 `<open603-layers variant="stickers|grid|dorm|wave">` 自定义元素，编辑器与组件共用同一份数据。
 - [源图](./examples/open603-devday/assets/)：宿舍全景、手部特写、DevDay 横图、玩偶特写、像素海浪五张原始素材。
 - [拆解笔记](./notes/open603-devday.html)：Visual / Prompt / Breakdown / Implementation / Experiment 五段结构。
