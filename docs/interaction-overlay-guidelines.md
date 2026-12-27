@@ -1,6 +1,8 @@
 # 弹窗、抽屉与页面选型规范
 
-> Elsewhere · 交互设计规范｜2026-12-28
+> Elsewhere · Interaction Design Decision Library · v1.1｜2026-12-28
+>
+> [返回决策库目录](interaction-design-decision-library.md)
 >
 > 核心原则：以最小必要的打扰完成信息传达、操作反馈、决策与风险控制。
 
@@ -124,3 +126,18 @@ flowchart TD
 整理来源：用户提供的弹窗设计笔记，补充通用交互与可访问性建议。本文为学习与设计参考，非某家公司经过核验的内部设计标准；尺寸、时长均为经验起点。示例均为虚构。
 
 待验证：结合实际产品的桌面与移动端组件做可用性测试，记录确认错误率、任务耗时、输入丢失率与撤销使用情况。
+
+## 07 · 官方设计系统证据（补充）
+
+- [Apple HIG · Modality](https://developer.apple.com/design/human-interface-guidelines/modality?changes=l_1_2)：模态提供独立任务模式并阻止背景交互，需要明确退出。 [Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts) 用于值得立即注意的决定或信息。
+- [Ant Design · Message](https://ant.design/components/message/?campaign=dsass&source=blog&utmmedium=blog&utmsource=anima)：轻量全局消息用于操作结果反馈；[Popconfirm](https://4x.ant.design/components/popconfirm/) 适合简短、近触发点的确认场景。不能将组件名称和行为视为跨系统统一定义。
+- [WAI-ARIA APG · Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)：模态之外内容不可交互，内部需管理焦点。[Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) 模式仍为工作中草案，引用需保留此限制。
+
+以上是官方文件摘要；第一至六节为用户原笔记及综合建议。查阅日期 2026-12-28。
+
+## 08 · 真实产品案例与迁移
+
+- **Gmail**：[Send or unsend messages](https://support.google.com/mail/answer/2819488)。发送后提供 Undo 或查看消息的反馈入口，说明低风险或可恢复动作可以选择先执行、再给反馈；并不意味着所有邮件均可无限期撤回。
+- **macOS**：[Mac keyboard shortcuts](https://support.apple.com/en-asia/102650)。Apple 说明某些退出应用/关机操作前，若有未保存文件会询问保存；这体现保护未提交内容应优先于退出动作。
+
+以上案例来自官方说明，未做实机测试、截图或计时。
